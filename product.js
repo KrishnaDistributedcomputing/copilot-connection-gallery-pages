@@ -536,6 +536,146 @@
     } catch (e) { $("info").textContent = ""; }
   }
 
+
+  /* ============ Pro preview (free during preview) ============ */
+  function pct(v) { return v === null || v === undefined ? "–" : v + "%"; }
+
+  async function craDd(ev) {
+    if (ev) ev.preventDefault();
+    var bn = $("dd-bn").value.trim();
+    msg("dd-msg", "Building the report…");
+    $("dd-out").innerHTML = "";
+    enable("csv-dd", false);
+    try {
+      var d = await callTool("charity_due_diligence", { bn: bn });
+      last.dd = d;
+      var lp = d.listPresence || {};
+      var html = "<p><strong>" + esc(d.name) + "</strong> · " + esc(d.bn) + " · In the CRA lists: " +
+        Object.keys(lp).map(function (y) { return y + " " + (lp[y] ? "yes" : "no"); }).join(", ") +
+        ' · <a href="' + esc(d.craListingUrl) + '">CRA charity listing</a></p>';
+      html += '<div class="tablewrap">' + table(["List", "Fiscal period end", { label: "Total revenue", num: true }, { label: "Total expenditures", num: true }, { label: "Programs share", num: true }, { label: "Management share", num: true }, { label: "Fundraising share", num: true }],
+        (d.trend || []).map(function (t) { return [t.listYear, t.fiscalPeriodEnd || (t.inList ? "no return" : "not in list"), money(t.totalRevenue), money(t.totalExpenditures), pct(t.programsShareOfExpendituresPct), pct(t.managementShareOfExpendituresPct), pct(t.fundraisingShareOfExpendituresPct)]; })) + "</div>";
+      html += "<h4>Observations</h4>" + ((d.observations || []).length ? "<ul>" + d.observations.map(function (o) { return "<li>" + esc(o.text) + "</li>"; }).join("") + "</ul>" : "<p>No observations met the thresholds.</p>");
+      if ((d.listChanges || []).length) html += "<h4>Changes between lists</h4><ul>" + d.listChanges.map(function (c) { return "<li>" + esc(c.text) + "</li>"; }).join("") + "</ul>";
+      html += '<p class="small">' + esc(d.method) + "</p>";
+      $("dd-out").innerHTML = html;
+      msg("dd-msg", "Report built from the CRA 2023, 2024 and 2025 Lists of charities.");
+      enable("csv-dd", true);
+    } catch (e) { msg("dd-msg", friendly(e), true); }
+  }
+  function craCsvDd() {
+    var d = last.dd; if (!d) return;
+    var cols = ["listYear", "inList", "fiscalPeriodEnd", "totalRevenue", "receiptedGifts", "governmentRevenue", "totalExpenditures", "charitableProgramsExpenditures", "managementAndAdministration", "fundraisingExpenditures", "compensation", "totalAssets", "totalLiabilities", "programsShareOfExpendituresPct", "managementShareOfExpendituresPct", "fundraisingShareOfExpendituresPct"];
+    downloadCsv("due-diligence-" + d.bn + ".csv", ["bn", "name"].concat(cols), (d.trend || []).map(function (t) { return [d.bn, d.name].concat(cols.map(function (c) { return t[c]; })); }));
+  }
+
+  async function craExport(ev) {
+    if (ev) ev.preventDefault();
+    var args = { sort: "revenue", limit: parseInt($("ex-limit").value, 10) || 250, format: "csv" };
+    if ($("ex-query").value.trim()) args.query = $("ex-query").value.trim();
+    if ($("ex-province").value) args.province = $("ex-province").value;
+    msg("ex-msg", "Exporting…");
+    try {
+      var d = await callTool("export_charities", args);
+      var blob = new Blob(["\uFEFF" + d.csv], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a"); a.href = url; a.download = "cra-charities-" + slug((args.query || "") + " " + (args.province || "")) + ".csv";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+      msg("ex-msg", "Saved " + int(d.exported) + " of " + int(d.totalMatches) + " matching charities as CSV" + (d.truncated ? " (more rows are available with a higher limit or offset)." : "."));
+      var q = new URLSearchParams(); Object.keys(args).forEach(function (k) { if (k !== "format") q.set(k === "query" ? "q" : k, args[k]); });
+      $("ex-url").textContent = "https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/export.csv?" + q.toString();
+    } catch (e) { msg("ex-msg", friendly(e), true); }
+  }
+
+  async function craWatch(ev) {
+    if (ev) ev.preventDefault();
+    var bns = $("wl-bns").value.split(/[\s,;]+/).filter(Boolean);
+    var args = { bns: bns };
+    if ($("wl-since").value) args.since = $("wl-since").value;
+    msg("wl-msg", "Checking…");
+    $("wl-out").innerHTML = "";
+    try {
+      var d = await callTool("charity_watchlist_changes", args);
+      last.wl = d;
+      $("wl-out").innerHTML = table(["Charity", "In 2023 / 2024 / 2025 lists", "What changed"], (d.charities || []).map(function (c) {
+        if (!c.found) return [c.input, "not found", c.message];
+        var lp = c.listPresence;
+        return [c.name + " (" + c.bn + ")", [lp[2023], lp[2024], lp[2025]].map(function (x) { return x ? "yes" : "no"; }).join(" / "), { html: (c.alerts.length ? "<ul>" + c.alerts.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "No changes found.") }];
+      }));
+      msg("wl-msg", d.limits);
+    } catch (e) { msg("wl-msg", friendly(e), true); }
+  }
+
+  async function restOp(ev) {
+    if (ev) ev.preventDefault();
+    msg("op-msg", "Summarizing…");
+    $("op-out").innerHTML = "";
+    enable("csv-op", false);
+    try {
+      var d = await callTool("operator_summary", { query: $("op-query").value.trim(), limit: 50 });
+      last.op = d;
+      if (!d.found) { msg("op-msg", d.message, true); return; }
+      var lc = d.latest_status_counts || {}, wt = d.window_totals || {};
+      msg("op-msg", int(d.locations) + " locations match. Latest results: " + int(lc.Pass || 0) + " Pass, " + int(lc["Conditional Pass"] || 0) + " Conditional Pass, " + int(lc.Closed || 0) + " Closed. From " + d.window.from + " to " + d.window.to + ": " + int(wt.inspections) + " inspections, " + int(wt.conditional_pass) + " Conditional Pass, " + int(wt.closed) + " Closed, " + int(wt.crucial) + " crucial infractions." + (d.montreal_convictions ? " Montréal convictions list: " + int(d.montreal_convictions.convictions) + " convictions at " + int(d.montreal_convictions.matching_establishments) + " places with matching names." : ""));
+      $("op-out").innerHTML = table(["Rank", "Address", "Latest", "Date", { label: "Conditional Pass", num: true }, { label: "Closed", num: true }, { label: "Crucial", num: true }, { label: "Risk score", num: true }],
+        d.ranked_locations.slice(0, 10).map(function (l) { return [l.rank, l.address, statusBadge(l.latest_status), l.latest_inspection_date, l.window.conditional_pass, l.window.closed, l.window.crucial, l.risk_score]; })) +
+        '<p class="small">' + esc(d.risk_score_method) + " " + esc(d.note) + "</p>";
+      enable("csv-op", true);
+    } catch (e) { msg("op-msg", friendly(e), true); }
+  }
+  function restCsvOp() {
+    var d = last.op; if (!d || !d.found) return;
+    downloadCsv("operator-" + slug(d.query) + ".csv", ["rank", "establishment_id", "name", "address", "postal_code", "latest_status", "latest_inspection_date", "inspections_in_window", "conditional_pass", "closed", "crucial", "significant", "minor", "risk_score"],
+      d.ranked_locations.map(function (l) { var w = l.window; return [l.rank, l.establishment_id, l.name, l.address, l.postal_code, l.latest_status, l.latest_inspection_date, w.inspections, w.conditional_pass, w.closed, w.crucial, w.significant, w.minor, l.risk_score]; }));
+  }
+
+  async function restAlerts(ev) {
+    if (ev) ev.preventDefault();
+    var args = { since: $("al-since").value, limit: 100 };
+    if ($("al-prefix").value.trim()) args.postal_prefix = $("al-prefix").value.trim();
+    if ($("al-query").value.trim()) args.query = $("al-query").value.trim();
+    msg("al-msg", "Checking…");
+    $("al-out").innerHTML = "";
+    enable("csv-al", false);
+    try {
+      var d = await callTool("inspection_alerts", args);
+      last.al = d;
+      msg("al-msg", int(d.total_alerts) + " Conditional Pass or Closed results since " + d.since + " for " + d.scope + ". Data runs to " + d.data_latest_inspection_date + ".");
+      $("al-out").innerHTML = d.alerts.length ? table(["Date", "Establishment", "Address", "Result", { label: "Infractions", num: true }, { label: "Crucial", num: true }],
+        d.alerts.slice(0, 25).map(function (a) { return [a.inspection_date, a.name, a.address, statusBadge(a.status), a.infraction_count, a.crucial]; })) : "";
+      enable("csv-al", d.alerts.length > 0);
+    } catch (e) { msg("al-msg", friendly(e), true); }
+  }
+  function restCsvAl() {
+    var d = last.al; if (!d) return;
+    downloadCsv("alerts-since-" + d.since + ".csv", ["inspection_date", "establishment_id", "name", "address", "status", "infraction_count", "crucial", "top_infractions"],
+      d.alerts.map(function (a) { return [a.inspection_date, a.establishment_id, a.name, a.address, a.status, a.infraction_count, a.crucial, a.top_infractions.map(function (t) { return t.detail + " (" + t.severity + ")"; }).join("; ")]; }));
+  }
+
+  async function restMtl(ev) {
+    if (ev) ev.preventDefault();
+    var args = { limit: 50 };
+    if ($("mtl-query").value.trim()) args.query = $("mtl-query").value.trim();
+    if ($("mtl-since").value) args.since = $("mtl-since").value;
+    msg("mtl-msg", "Searching…");
+    $("mtl-out").innerHTML = "";
+    enable("csv-mtl", false);
+    try {
+      var d = await callTool("montreal_food_convictions", args);
+      last.mtl = d;
+      msg("mtl-msg", int(d.total_convictions) + " convictions at " + int(d.establishments_matched) + " establishments. Latest judgment in the data: " + d.data_latest_judgment_date + ".");
+      $("mtl-out").innerHTML = d.establishments.length ? table(["Establishment", "Address", "Category", { label: "Convictions", num: true }, { label: "Fines", num: true }, "Latest judgment"],
+        d.establishments.slice(0, 20).map(function (e) { return [e.establishment, e.address, e.category, e.convictions, money(e.total_fines), e.latest_judgment_date]; })) : "";
+      enable("csv-mtl", d.establishments.length > 0);
+    } catch (e) { msg("mtl-msg", friendly(e), true); }
+  }
+  function restCsvMtl() {
+    var d = last.mtl; if (!d) return;
+    var rows = [];
+    d.establishments.forEach(function (e) { e.cases.forEach(function (c) { rows.push([e.establishment, e.address, e.city, e.category, c.case_id, c.offence_date, c.judgment_date, c.fine, c.description_fr]); }); });
+    downloadCsv("montreal-convictions.csv", ["establishment", "address", "city", "category", "case_id", "offence_date", "judgment_date", "fine", "description_fr"], rows);
+  }
+
   /* ---------------- wiring ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     if (!server) return;
@@ -547,12 +687,22 @@
       $("csv-detail").addEventListener("click", craCsvDetail);
       $("csv-totals").addEventListener("click", craCsvTotals);
       $("csv-gst").addEventListener("click", craCsvGst);
+      $("dd-form").addEventListener("submit", craDd);
+      $("csv-dd").addEventListener("click", craCsvDd);
+      $("ex-form").addEventListener("submit", craExport);
+      $("wl-form").addEventListener("submit", craWatch);
     } else {
       $("search-form").addEventListener("submit", restSearch);
       $("enf-form").addEventListener("submit", restEnf);
       $("csv-search").addEventListener("click", restCsvSearch);
       $("csv-detail").addEventListener("click", restCsvDetail);
       $("csv-enf").addEventListener("click", restCsvEnf);
+      $("op-form").addEventListener("submit", restOp);
+      $("csv-op").addEventListener("click", restCsvOp);
+      $("al-form").addEventListener("submit", restAlerts);
+      $("csv-al").addEventListener("click", restCsvAl);
+      $("mtl-form").addEventListener("submit", restMtl);
+      $("csv-mtl").addEventListener("click", restCsvMtl);
     }
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target.closest("[data-cra-open],[data-rest-open]") : null;
@@ -567,10 +717,15 @@
         await craSearch();
         await craTotals();
         await craGst();
+        await craDd();
+        await craWatch();
       } else {
         await restSearch();
         await restEnf();
         await restInfo();
+        await restOp();
+        await restAlerts();
+        await restMtl();
       }
       document.body.dataset.demoReady = "true";
     })();
