@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Copilot Connection Gallery: live demo and how it works</title>
-  <meta name="description" content="Working browser demo of two Microsoft 365 Copilot connector products, CRA Charity &amp; Tax and Restaurant Inspections, calling their live MCP services, plus a plain-language explanation of how the setup works.">
+  <title>Copilot Connection Gallery: what it is, our connectors and the tech</title>
+  <meta name="description" content="What Microsoft's Copilot Connection Gallery is, the two connectors CRA Charity &amp; Tax and Restaurant Inspections, a live demo, and the tech behind them.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="product.css">
@@ -12,69 +12,160 @@
 <body>
   <header>
     <div class="wrap">
-      <p class="eyebrow">Microsoft 365 Copilot connectors · live demo</p>
+      <p class="eyebrow">Microsoft 365 Copilot connectors</p>
       <h1>Copilot Connection Gallery</h1>
-      <p class="lead">Two hosted, read-only connectors over Canadian public data: <strong>CRA Charity &amp; Tax</strong> and <strong>Restaurant Inspections</strong>. Try real queries below. Every result on this page comes straight from the live MCP services.</p>
+      <p class="lead">This page explains what Microsoft's Copilot Connection Gallery is, introduces two connectors designed for it, <strong>CRA Charity &amp; Tax</strong> and <strong>Restaurant Inspections</strong>, and then describes the tech behind them.</p>
       <nav aria-label="Sections">
-        <a href="#demo-cra">CRA Charity &amp; Tax demo</a>
-        <a href="#demo-restaurant">Restaurant Inspections demo</a>
-        <a href="#console">MCP console</a>
-        <a href="#purpose">Purpose</a>
-        <a href="#how">How it works</a>
-        <a href="#m365">Microsoft 365</a>
-        <a href="#office">Excel &amp; PowerPoint</a>
-        <a href="#links">Links</a>
-        <a href="cra-charity-tax.html">CRA Charity &amp; Tax page</a>
-        <a href="restaurant-inspections.html">Restaurant Inspections page</a>
+        <a href="#gallery">1. The Copilot Connection Gallery</a>
+        <a href="#connectors">2. Our two connectors</a>
+        <a href="#purpose">3. Purpose</a>
+        <a href="#customers">4. How customers use it</a>
+        <a href="#tech">5. The tech</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-<section class="panel purpose" id="purpose" aria-labelledby="purpose-title">
-      <p class="kicker">Purpose</p>
-      <h2 id="purpose-title">Purpose of this tool, and why</h2>
-      <p><strong>Purpose:</strong> The Copilot Connection Gallery gives people a simple way to ask questions about Canadian public data from inside Microsoft 365. It brings together two read-only connectors: CRA Charity &amp; Tax, which covers registered charities and GST/HST statistics, and Restaurant Inspections, which covers Toronto DineSafe inspection results.</p>
-      <p><strong>Why:</strong> The source data is public, but it sits in large files that are awkward to search. These connectors let someone search charities, compare filings, check GST/HST figures, or look up a restaurant's inspection history from a browser demo, or by asking Microsoft 365 Copilot once the app package is installed. The gallery is the one place to try both products, see live results, and download the Copilot packages.</p>
+    <!-- ======================= 1. Gallery explainer ======================= -->
+    <section class="panel gallery-intro" id="gallery" aria-labelledby="gallery-title">
+      <p class="kicker">1 · Start here</p>
+      <h2 id="gallery-title">What is the Copilot Connection Gallery?</h2>
+      <p class="big">The Copilot Connection Gallery is Microsoft's catalogue of connectors for Microsoft 365 Copilot, including connectors built by Microsoft partners. A connector links Copilot to data that lives outside Microsoft 365, so Copilot can answer questions using that data.</p>
+      <p class="small">Microsoft Learn calls it the "Connectors Gallery" and the "partner-built connectors gallery". This site uses the name "Copilot Connection Gallery" for the same Microsoft gallery.</p>
+
+      <div class="explain-grid">
+        <div class="explain">
+          <h3>Who it is for</h3>
+          <p>Organizations that use Microsoft 365 Copilot. Their admins decide which connectors are available, and people with a Microsoft 365 Copilot licence use the connectors that their admin has turned on.</p>
+        </div>
+        <div class="explain">
+          <h3>What a connector does</h3>
+          <p>It lets Copilot reach data beyond Microsoft 365. There are two kinds. <strong>Synced</strong> connectors copy outside data into Microsoft 365 so it can be searched. <strong>Federated</strong> connectors use the Model Context Protocol (MCP) to fetch data live from the source when someone asks, without copying it into Microsoft 365. Copilot can then use that data in Copilot Chat, agents, and Copilot in Word, Excel, PowerPoint and Outlook, among others.</p>
+        </div>
+        <div class="explain">
+          <h3>How an admin or user adds one</h3>
+          <ol>
+            <li>Microsoft approves a partner's connector and adds it to the gallery.</li>
+            <li>An admin of each organization reviews the connector in the Microsoft 365 admin center, under <em>Copilot connectors &gt; Your connections</em>, and turns it on for the whole organization or for a pilot group.</li>
+            <li>A user sees the connector in Copilot only if the admin has allowed it, the user is in the allowed group, and the user has a Copilot licence.</li>
+            <li>Where a connector asks, the user connects with their own account. Users can turn a source off again in Copilot's settings.</li>
+          </ol>
+          <p>Until a connector is in the gallery, an organization can still try it by uploading its app package as a custom app, if the tenant allows custom apps.</p>
+        </div>
+        <div class="explain">
+          <h3>Why partners publish there</h3>
+          <p>A partner builds and submits a connector once. After Microsoft approves it, the connector becomes available to Microsoft 365 Copilot tenants, and each organization's admin decides whether to enable it. Microsoft says an approved connector can answer in several Copilot experiences, such as Copilot Chat, Copilot in Excel and Copilot in Word, without a separate integration for each one. Partners submit through Microsoft Partner Center.</p>
+        </div>
+      </div>
+
+      <div class="why" id="why-useful">
+        <h3>Why it's useful</h3>
+        <div class="why-grid">
+          <div class="why-col">
+            <h4>For customers and admins</h4>
+            <ul>
+              <li><strong>One place to find connectors.</strong> The gallery lists partner-built connectors by category, with a description of each and a link to the connector's website where available. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery-partners">1</a>)</li>
+              <li><strong>Answers from data outside Microsoft 365.</strong> Connectors extend Copilot and Microsoft Search to data beyond Microsoft 365, so people can work with outside data without leaving Microsoft 365. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview">2</a>)</li>
+              <li><strong>Live data that stays at the source.</strong> Federated connectors fetch data in real time through MCP and do not copy it into Microsoft 365, which suits live or frequently changing data. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview">3</a>)</li>
+              <li><strong>Admins stay in control.</strong> Admins manage all connector types in one place in the Microsoft 365 admin center, can turn connectors on or off, and can limit a connector to specific users or groups. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview">3</a>, <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/manage-federated-connectors">4</a>)</li>
+            </ul>
+          </div>
+          <div class="why-col partners">
+            <h4>For partners like Krishna</h4>
+            <ul>
+              <li><strong>Reach Microsoft 365 Copilot tenants.</strong> Partners submit a remote MCP server to Microsoft for inclusion in the Connectors Gallery for Microsoft 365 Copilot tenants. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector">5</a>)</li>
+              <li><strong>Build once, answer in several places.</strong> An approved connector can surface content in Microsoft 365 Copilot Chat, Copilot in Excel, Copilot in Word, Cowork and the Researcher agent, with PowerPoint coming soon, without a separate integration for each. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector">5</a>)</li>
+              <li><strong>One manifest and one publishing pipeline</strong> for all connector types. (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview">3</a>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-note">
+        <p><strong>Where our two connectors stand:</strong> CRA Charity &amp; Tax and Restaurant Inspections are <strong>not listed in the Copilot Connection Gallery yet</strong>. They have not been submitted, because submission needs a Partner Center account enrolled in the Microsoft 365 and Copilot program, and that needs a work account. For now, they can be tried with the live demos on this site, or by uploading their app packages as custom apps where a tenant allows it.</p>
+      </div>
+
+      <h3>Sources</h3>
+      <ol class="sources">
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery-partners">Partner-built connectors gallery</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview">Copilot connectors overview</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview">Federated connectors overview</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/manage-federated-connectors">Manage federated connector availability</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector">Submit a federated Microsoft 365 Copilot connector</a> (Microsoft Learn)</li>
+      </ol>
     </section>
 
-        <section class="panel" id="product-pages" aria-labelledby="pp-title">
-      <p class="kicker">Product pages</p>
-      <h2 id="pp-title">One page per connector</h2>
-      <p>Each product also has its own page with its own logo and colours, a working demo of that product, and guides to using its results in Excel and PowerPoint and to how it fits with Microsoft 365.</p>
-      <div class="product-links">
-        <a class="pl cra" href="cra-charity-tax.html">
-          <img src="logo-cra.svg" width="60" height="60" alt="">
-          <span><strong>CRA Charity &amp; Tax</strong>Live demo, CSV download for Excel, Power Query steps, PowerPoint steps, and Microsoft 365 overview.</span>
+    <!-- ======================= 2. Our connectors ======================= -->
+    <section class="panel" id="connectors" aria-labelledby="connectors-title">
+      <p class="kicker">2 · Our two connectors</p>
+      <h2 id="connectors-title">CRA Charity &amp; Tax and Restaurant Inspections</h2>
+      <p>Both are read-only connectors over Canadian public data. Each product page has its own demo, logo and colours, and guides for Excel and PowerPoint.</p>
+      <div class="connector-cards">
+        <a class="cc cra" href="cra-charity-tax.html">
+          <img src="logo-cra.svg" width="72" height="72" alt="CRA Charity &amp; Tax logo">
+          <span class="cc-body">
+            <strong>CRA Charity &amp; Tax</strong>
+            <span class="cc-what">Answers questions about Canadian registered charities, their T3010 financials, and CRA GST/HST statistics for 2020 to 2024.</span>
+            <span class="cc-eg"><em>Example:</em> "Which food banks in Ontario have the highest revenue?"</span>
+            <span class="cc-more">Open the CRA Charity &amp; Tax page →</span>
+          </span>
         </a>
-        <a class="pl restaurant" href="restaurant-inspections.html">
-          <img src="logo-restaurant.svg" width="60" height="60" alt="">
-          <span><strong>Restaurant Inspections</strong>Live demo, CSV download for Excel, PowerPoint steps, Copilot package steps, and Microsoft 365 overview.</span>
+        <a class="cc restaurant" href="restaurant-inspections.html">
+          <img src="logo-restaurant.svg" width="72" height="72" alt="Restaurant Inspections logo">
+          <span class="cc-body">
+            <strong>Restaurant Inspections</strong>
+            <span class="cc-what">Answers questions about Toronto DineSafe restaurant inspections: latest status, inspection history, infractions and recent enforcement.</span>
+            <span class="cc-eg"><em>Example:</em> "Did this Toronto restaurant pass its last inspection?"</span>
+            <span class="cc-more">Open the Restaurant Inspections page →</span>
+          </span>
         </a>
       </div>
     </section>
 
-    <section class="cards" aria-label="Products">
-      <article class="card">
-        <p class="kicker">CRA open data</p>
-        <h2>CRA Charity &amp; Tax</h2>
-        <p>About 79,000 registered charities from the CRA 2025 List of charities, with T3010 financials, plus CRA GST/HST statistics for 2020 to 2024.</p>
-        <p class="small">MCP endpoint: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></p>
-        <p><span class="status" id="status-cra" data-state="idle">Not connected yet</span></p>
-      </article>
-      <article class="card">
-        <p class="kicker">Toronto DineSafe</p>
-        <h2>Restaurant Inspections</h2>
-        <p>Toronto Public Health inspection results for about 21,000 food premises: latest status, full inspection history, infractions and recent enforcement.</p>
-        <p class="small">MCP endpoint: <code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></p>
-        <p><span class="status" id="status-restaurant" data-state="idle">Not connected yet</span></p>
-      </article>
+    <!-- ======================= 3. Purpose ======================= -->
+    <section class="panel purpose" id="purpose" aria-labelledby="purpose-title">
+      <p class="kicker">3 · Purpose</p>
+      <h2 id="purpose-title">Purpose of this tool, and why</h2>
+      <p><strong>Purpose:</strong> These connectors give people a simple way to ask questions about Canadian public data from inside Microsoft 365 Copilot. CRA Charity &amp; Tax covers registered charities and GST/HST statistics, and Restaurant Inspections covers Toronto DineSafe inspection results.</p>
+      <p><strong>Why:</strong> The source data is public, but it sits in large files that are awkward to search. With these connectors, someone can search charities, compare filings, check GST/HST figures, or look up a restaurant's inspection history, either in the browser demos on this site or by asking Microsoft 365 Copilot once the app package is installed. This site is the one place to learn about both products, try them on live data, and find the Copilot packages.</p>
+    </section>
+
+    <!-- ======================= 4. Customers ======================= -->
+    <section class="panel" id="customers" aria-labelledby="customers-title">
+      <p class="kicker">4 · How customers use it</p>
+      <h2 id="customers-title">Copilot chat, Excel and PowerPoint</h2>
+      <ul class="use-list">
+        <li><strong>Copilot chat:</strong> once the app package is uploaded in Microsoft Teams (Apps, Manage your apps, Upload an app), a person asks a question in plain language and Copilot answers from the connector's live data. This has not yet been tested in Copilot here.</li>
+        <li><strong>Excel:</strong> run a query on a product page and select <strong>Download for Excel (CSV)</strong>, then open the CSV in Excel to sort, filter, total or chart it. CRA Charity &amp; Tax also offers a JSON web API that Excel Power Query can load.</li>
+        <li><strong>PowerPoint:</strong> copy an Excel table or chart made from the CSV and paste it onto a slide.</li>
+      </ul>
+      <p>Full steps: <a href="cra-charity-tax.html">CRA Charity &amp; Tax</a> · <a href="restaurant-inspections.html">Restaurant Inspections</a>.</p>
+    </section>
+
+    <!-- ======================= 5. The tech ======================= -->
+    <section class="tech-head" id="tech" aria-labelledby="tech-title">
+      <p class="kicker">5 · The tech</p>
+      <h2 id="tech-title">How it is built</h2>
+      <p>Each product is a small Node.js web service on Azure App Service that loads its public data into memory and answers questions through <strong>MCP</strong> (Model Context Protocol) over Streamable HTTP. The two endpoints are:</p>
+      <ul>
+        <li>CRA Charity &amp; Tax: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></li>
+        <li>Restaurant Inspections: <code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></li>
+      </ul>
+      <p>A Microsoft 365 app package (<code>manifest.json</code>, <code>declarativeAgent.json</code>, <code>mcpPlugin.json</code>, <code>mcp-tools.json</code>, and colour and outline icons) points Copilot at the matching endpoint. Jump to: <a href="#demo">live demo</a> · <a href="#m365">Microsoft 365 diagram</a> · <a href="#how">technical details</a> · <a href="#links">links and source code</a>.</p>
+    </section>
+
+    <section class="panel" id="demo" aria-labelledby="demo-title">
+      <p class="kicker">Live demo</p>
+      <h2 id="demo-title">Try both connectors on live data</h2>
+      <p>Every result below comes straight from the live MCP services, sent from your browser with the same kind of MCP request Copilot uses.</p>
     </section>
 
     <!-- ======================= CRA demo ======================= -->
     <section class="panel" id="demo-cra" aria-labelledby="cra-title">
       <p class="kicker">Working demo</p>
       <h2 id="cra-title">CRA Charity &amp; Tax</h2>
+      <p><span class="status" id="status-cra" data-state="idle">Not connected yet</span></p>
+      <p class="small">MCP endpoint: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></p>
       <p>Search registered charities, open one to see its latest filed financials, and look at totals by province, category or designation, or the GST/HST tables.</p>
 
       <form class="row" id="cra-search-form">
@@ -132,6 +223,8 @@
     <section class="panel" id="demo-restaurant" aria-labelledby="rest-title">
       <p class="kicker">Working demo</p>
       <h2 id="rest-title">Restaurant Inspections</h2>
+      <p><span class="status" id="status-restaurant" data-state="idle">Not connected yet</span></p>
+      <p class="small">MCP endpoint: <code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></p>
       <p>Search Toronto food premises, open one to see its inspection history and infractions, and list recent Conditional Pass and Closed results.</p>
 
       <form class="row" id="rest-search-form">
@@ -185,7 +278,7 @@
     <section class="panel" id="console" aria-labelledby="console-title">
       <p class="kicker">Under the hood</p>
       <h2 id="console-title">MCP console</h2>
-      <p>Every button above sends a JSON-RPC request with HTTP POST. The last request and response are shown here. You can also send your own request.</p>
+      <p>Every button in the demo sends a JSON-RPC request with HTTP POST. The last request and response are shown here. You can also send your own request.</p>
       <div class="split">
         <div>
           <h3>Last request</h3>
@@ -215,12 +308,12 @@
       <p><button type="button" id="console-send">Send request</button></p>
     </section>
 
-<section class="panel" id="m365" aria-labelledby="m365-title">
+    <section class="panel tech-sub" id="m365" aria-labelledby="m365-title">
       <p class="kicker">Microsoft 365</p>
       <h2 id="m365-title">How this fits with Microsoft 365</h2>
-      <p>Microsoft 365 is where customers use these connectors. Once the Copilot app package is uploaded, a person can ask Microsoft 365 Copilot a question in plain language, such as "Which food banks in Ontario have the highest revenue?" or "Did this Toronto restaurant pass its last inspection?". Copilot calls the live MCP endpoint on Azure with the same kind of request the demos on this site send, and answers from the returned public data. The hosted <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> and this site are where people find the packages and try the connectors first.</p>
-      <p>Both services are read-only and use no sign-in of their own (authentication type None). They do not add an Excel add-in, a separate sign-in service, or a token store. Whether a particular Microsoft 365 app shows the uploaded agent depends on that app and the tenant's Copilot settings; this has not been tested here for each app.</p>
-      <div class="arch" role="img" aria-label="Architecture: a person asks Microsoft 365 Copilot, Copilot calls the MCP endpoint on Azure, and the connector is added through the hosted gallery and app package.">
+      <p>Microsoft 365 is where customers use these connectors. Once the Copilot app package is uploaded, a person can ask Microsoft 365 Copilot a question in plain language, such as "Which food banks in Ontario have the highest revenue?" or "Did this Toronto restaurant pass its last inspection?". Copilot calls the live MCP endpoint on Azure with the same kind of request the demos on this site send, and answers from the returned public data.</p>
+      <p>Both services are read-only and use no sign-in of their own (authentication type None). Whether a particular Microsoft 365 app shows the uploaded agent depends on that app and the tenant's Copilot settings; this has not been tested here for each app.</p>
+      <div class="arch" role="img" aria-label="Architecture: a person asks Microsoft 365 Copilot, Copilot calls the MCP endpoint on Azure, and the connector is added through the app package.">
         <div class="arch-col c1">
           <h4>1 · Person using Microsoft 365</h4>
           <div class="arch-box"><strong>Asks a question in Microsoft 365 Copilot</strong><span>Signs in with their work or school account.</span></div>
@@ -236,7 +329,7 @@
         <div class="arch-col c3">
           <h4>3 · Service on Azure, hosted by Krishna</h4>
           <div class="arch-box"><strong>Two MCP endpoints</strong><span>Azure App Service</span><code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code><code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></div>
-          <div class="arch-box"><strong>No sign-in to the service</strong><span>Read-only tools. The app package declares authentication type None, so there is no token store or sign-in step.</span></div>
+          <div class="arch-box"><strong>Read-only tools</strong><span>The app package declares authentication type None.</span></div>
           <div class="arch-box"><strong>Canadian public data</strong><span>CRA List of charities and GST/HST statistics; Toronto DineSafe inspections. Loaded by each service.</span></div>
           <div class="arch-box"><strong>Browser demos on this site</strong><span>Call the same MCP endpoints directly with POST, without Copilot.</span></div>
         </div>
@@ -244,32 +337,12 @@
       <p class="arch-flow"><strong>Flow:</strong> the person asks (1) → Microsoft 365 Copilot picks a tool (2) → POST JSON-RPC <code>tools/call</code> to the MCP endpoint (3) → data comes back → Copilot writes the answer (2) → the person sees it (1).</p>
     </section>
 
-        <section class="panel" id="office" aria-labelledby="office-title">
-      <p class="kicker">Excel and PowerPoint</p>
-      <h2 id="office-title">Using the results in Excel and PowerPoint</h2>
-      <p>The MCP endpoints only answer HTTP POST requests with a JSON-RPC body, so Excel cannot open an MCP URL like a normal file. The practical path is a CSV file:</p>
-      <ol class="steps">
-        <li>Open the <a href="cra-charity-tax.html">CRA Charity &amp; Tax</a> or <a href="restaurant-inspections.html">Restaurant Inspections</a> page and run a query.</li>
-        <li>Select <strong>Download for Excel (CSV)</strong>. The file is built in your browser from the live MCP response.</li>
-        <li>Open the CSV in Excel to sort, filter, total or chart the rows.</li>
-        <li>For PowerPoint, copy the Excel table or chart and paste it onto a slide.</li>
-      </ol>
-      <p>CRA Charity &amp; Tax also has a read-only JSON web API that Excel Power Query can load with GET, for example <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/charities?q=food%20bank&amp;limit=50</code>. Restaurant Inspections has no GET search API, so CSV download is the main route; the full <a href="https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/b6b4f3fb-2e2c-47e7-931d-b87d22806948/resource/af0f5b8a-4b73-4a50-8781-65e949792b40/download/dinesafe.csv">DineSafe CSV</a> from the City of Toronto can also be opened in Excel. Each product page has the full steps.</p>
-    </section>
-
     <!-- ======================= How it works ======================= -->
-    <section class="panel" id="how" aria-labelledby="how-title">
-      <p class="kicker">Explanation</p>
-      <h2 id="how-title">How all of this works</h2>
+    <section class="panel tech-sub" id="how" aria-labelledby="how-title">
+      <p class="kicker">The tech</p>
+      <h2 id="how-title">Technical details</h2>
 
-      <h3>1. The two products and their data</h3>
-      <ul>
-        <li><strong>CRA Charity &amp; Tax</strong> serves public Canada Revenue Agency open data. The charity side comes from the <a href="https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8">CRA 2025 List of charities</a>: names, business numbers, locations, designation, category, and the financial lines from each charity's T3010 return. The tax side is the CRA GST/HST statistics tables for 2020 to 2024, by jurisdiction, sector or legal entity. The data is licensed under the Open Government Licence – Canada. (The hosted Azure gallery card currently labels this product "Canadian Charity &amp; Tax Data"; it is the same product.)</li>
-        <li><strong>Restaurant Inspections</strong> serves <a href="https://open.toronto.ca/dataset/dinesafe/">DineSafe</a>, the Toronto Public Health inspection records published on the City of Toronto open data portal. The data is licensed under the Open Government Licence – Toronto. All of its tools are read-only.</li>
-      </ul>
-      <p>Each product is a small Node.js web service on Azure App Service. On start-up it loads its open data into memory. It then answers questions through <strong>MCP</strong>, the Model Context Protocol, which is the standard way AI assistants such as Microsoft 365 Copilot call outside tools. Each service publishes a list of tools with typed inputs, and answers each tool call with structured data.</p>
-
-      <h3>2. How this demo page calls the MCP services</h3>
+      <h3>How this demo page calls the MCP services</h3>
       <ol>
         <li>Your browser sends an HTTP <code>POST</code> to the MCP endpoint with a JSON-RPC body, for example <code>{"jsonrpc":"2.0","id":1,"method":"initialize","params":{…}}</code>. This is MCP over Streamable HTTP.</li>
         <li>The page first calls <code>initialize</code>, which returns the server's name, version and protocol version. It then sends the <code>notifications/initialized</code> notice.</li>
@@ -278,7 +351,7 @@
       </ol>
       <p>The page is plain HTML, CSS and JavaScript with no server of its own, and it holds no copy of the data. Because the page is on <code>github.io</code> and the services are on <code>azurewebsites.net</code>, the browser treats the calls as cross-origin. Both MCP servers allow this: they answer the browser's CORS preflight with <code>Access-Control-Allow-Origin: *</code>. The servers are stateless and need no sign-in. Responses arrive as JSON. If a server ever replied as a Server-Sent Events stream instead, the page would read the JSON out of the stream.</p>
 
-      <h3>3. How the Copilot app packages point at the MCP endpoints</h3>
+      <h3>How the Copilot app packages point at the MCP endpoints</h3>
       <p>Each product also has a Microsoft 365 app package (a <code>.zip</code>). Inside it, <code>manifest.json</code> describes the app, and <code>mcpPlugin.json</code> declares a remote MCP server runtime. That runtime names the MCP endpoint URL and lists the tools Copilot may run:</p>
       <pre class="code">{
   "runtimes": [
@@ -295,20 +368,7 @@
 }</pre>
       <p>The CRA package points the same way at <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code>. A declarative agent file (<code>declarativeAgent.json</code>) tells Copilot when to use the connector and to cite the source and licence. When someone asks Copilot a question, Copilot picks a tool, sends the same kind of <code>tools/call</code> request this page sends, and writes its answer from the returned data. To try a package, upload it in Microsoft Teams under Apps, then Manage your apps, then Upload an app. Custom app upload must be allowed in your Microsoft 365 tenant.</p>
 
-      <h3>4. The hosted gallery</h3>
-      <p>The <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> is a small hosted page with one card per product. Each card links to that product's demo, MCP endpoint, privacy and terms pages and source code, and offers the app package download. Its <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html">support page</a> gives contact details. This GitHub Pages site adds a live, in-browser demo and this explanation.</p>
-
-      <h3>5. Source code</h3>
-      <ul>
-        <li>CRA Charity &amp; Tax: <a href="https://github.com/KrishnaDistributedcomputing/cra-tax-copilot">github.com/KrishnaDistributedcomputing/cra-tax-copilot</a></li>
-        <li>Restaurant Inspections: <a href="https://github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot">github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot</a></li>
-        <li>This demo site: <a href="https://github.com/KrishnaDistributedcomputing/copilot-connection-gallery-pages">github.com/KrishnaDistributedcomputing/copilot-connection-gallery-pages</a></li>
-      </ul>
-
-      <h3>6. Publication status</h3>
-      <p>These connectors are hosted by Krishna. They have <strong>not</strong> been submitted to Microsoft's partner connectors gallery, because the Partner Center account is not enrolled in the Microsoft 365 and Copilot program. Until then, the packages can be used by uploading them as custom apps where a tenant allows it.</p>
-
-      <h3>7. Trying the MCP endpoints yourself, and the browser "error"</h3>
+      <h3>Trying the MCP endpoints yourself, and the browser "error"</h3>
       <p>MCP clients talk to these endpoints with <code>POST</code>. From a terminal:</p>
       <pre class="code">curl -X POST https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp \
   -H "Content-Type: application/json" \
@@ -323,8 +383,8 @@
 
     <!-- ======================= Links ======================= -->
     <section class="panel" id="links" aria-labelledby="links-title">
-      <p class="kicker">Links</p>
-      <h2 id="links-title">All links</h2>
+      <p class="kicker">The tech</p>
+      <h2 id="links-title">Links, source code and packages</h2>
       <div class="split">
         <div>
           <h3>CRA Charity &amp; Tax</h3>
@@ -349,7 +409,7 @@
           </ul>
         </div>
       </div>
-      <p>Gallery: <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> · <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html">Support</a></p>
+      <p>This site: <a href="https://github.com/KrishnaDistributedcomputing/copilot-connection-gallery-pages">github.com/KrishnaDistributedcomputing/copilot-connection-gallery-pages</a>. Hosted product page on Azure: <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery page</a> · <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html">Support</a></p>
     </section>
   </main>
 

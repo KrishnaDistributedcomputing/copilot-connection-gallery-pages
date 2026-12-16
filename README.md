@@ -1,4 +1,4 @@
-# Copilot Connection Gallery: live demo and how it works
+# Copilot Connection Gallery: what it is, our connectors and the tech
 
 Public GitHub Pages site: https://krishnadistributedcomputing.github.io/copilot-connection-gallery-pages/
 
@@ -9,7 +9,7 @@ This is a static site (plain HTML, CSS and JavaScript) that runs a working brows
 
 ## Pages
 
-- `index.html`: combined demo, purpose note, Microsoft 365 architecture, Excel and PowerPoint summary, and explanation
+- `index.html`: landing page, in this order: (1) what Microsoft's Copilot Connection Gallery is, with Microsoft Learn sources, (2) the two connectors, (3) purpose note, (4) how customers use it in Copilot chat, Excel and PowerPoint, (5) the tech: live demo, MCP console, Microsoft 365 architecture, technical details, links and source code
 - `cra-charity-tax.html`: CRA Charity & Tax page (deep navy #062f65 with gold #c39f65, `logo-cra.svg`)
 - `restaurant-inspections.html`: Restaurant Inspections page (teal #01675a / #008286, `logo-restaurant.svg`)
 
@@ -51,7 +51,7 @@ These connectors are hosted by Krishna. They have not been submitted to Microsof
 
 ## Files
 
-- index.html: demo and explanation
+- index.html: landing page (see Pages above)
 - app.js: browser MCP client and rendering
 - styles.css: shared brand colours (navy #062f65, teal #008286 and #01675a, gold #c39f65 sparingly)
 - .nojekyll: serve files as they are
