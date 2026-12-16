@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Canadian Food &amp; Safety logo">
+  <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12324a"/><stop offset="1" stop-color="#01675a"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="url(#fg)"/>
+  <path d="M32 9c-7 3.5-10 9-9 16.5 6.5.8 11.5-2.4 13.6-8.6C37.4 14 35.6 11 32 9z" fill="#c39f65"/>
+  <path d="M28 26.5c.8-4.4 2.6-8 5.6-11" fill="none" stroke="#12324a" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="9" y="30" width="46" height="4.2" rx="2.1" fill="#ffffff"/>
+  <path d="M12.5 35.5h39c-1.4 10.4-9.4 17.5-19.5 17.5S13.9 45.9 12.5 35.5z" fill="#ffffff"/>
+  <path d="M25 42.8l4.6 4.4 9.4-9.2" fill="none" stroke="#01675a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

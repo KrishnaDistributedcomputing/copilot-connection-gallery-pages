@@ -67,3 +67,12 @@ pre.m { background: #f0f5f6; color: var(--ink); border: 1px solid var(--line); m
 .arch-flow { font-size: 14px; }
 .purpose { border-left: 6px solid #c39f65; }
 @media (max-width: 900px) { .arch { grid-template-columns: 1fr; } }
+
+/* Canadian Food & Safety theme: slate navy to deep teal, with gold used sparingly. */
+body.theme-food { --brand:#12324a; --brand2:#01675a; --accent:#c39f65; --accent-ink:#5c4a24; --soft:#eaf2f1; --btn:#01675a; --btn-hover:#12324a; --link:#01675a; --bg:#f3f6f7; }
+body.theme-food header { background: linear-gradient(120deg, #12324a 0%, #12324a 45%, #01675a 100%); }
+a.csvlink { display:inline-block; background:#fff; color:var(--brand, #12324a); border:2px solid var(--brand, #12324a); border-radius:8px; padding:7px 14px; font-weight:600; text-decoration:none; }
+a.csvlink:hover, a.csvlink:focus { background:var(--soft, #eaf2f1); }
+.cls { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; white-space:nowrap; }
+.cls.c1 { background:#fbe9e7; color:#8a1c12; } .cls.c2 { background:#fff4e0; color:#6b4300; } .cls.c3 { background:#eef3f5; color:#3b4a58; }
+svg.trend { width:100%; max-width:640px; height:auto; display:block; background:#fff; border:1px solid #d9e1e8; border-radius:8px; margin:8px 0; }

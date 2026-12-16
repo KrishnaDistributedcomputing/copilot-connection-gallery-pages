@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Copilot Connection Gallery: what it is, our connectors and the tech</title>
-  <meta name="description" content="What Microsoft's Copilot Connection Gallery is, the two connectors CRA Charity &amp; Tax and Restaurant Inspections, a live demo, and the tech behind them.">
+  <meta name="description" content="What Microsoft's Copilot Connection Gallery is, three connectors, CRA Charity &amp; Tax, Restaurant Inspections and Canadian Food &amp; Safety, live demos, and the tech behind them.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="product.css">
@@ -14,12 +14,12 @@
     <div class="wrap">
       <p class="eyebrow">Microsoft 365 Copilot connectors</p>
       <h1>Copilot Connection Gallery</h1>
-      <p class="lead">This page explains what Microsoft's Copilot Connection Gallery is, introduces two connectors designed for it, <strong>CRA Charity &amp; Tax</strong> and <strong>Restaurant Inspections</strong>, and then describes the tech behind them.</p>
+      <p class="lead">This page explains what Microsoft's Copilot Connection Gallery is, introduces three connectors designed for it, <strong>CRA Charity &amp; Tax</strong>, <strong>Restaurant Inspections</strong> and <strong>Canadian Food &amp; Safety</strong>, and then describes the tech behind them.</p>
       <nav aria-label="Sections">
         <a href="#gallery">1. The Copilot Connection Gallery</a>
         <a href="#gallery-architecture" class="sub">Architecture</a>
         <a href="#money" class="sub">How partners make money</a>
-        <a href="#connectors">2. Our two connectors</a>
+        <a href="#connectors">2. Our three connectors</a>
         <a href="#purpose">3. Purpose</a>
         <a href="#customers">4. How customers use it</a>
         <a href="#tech">5. The tech</a>
@@ -106,7 +106,7 @@
           <div class="ga-interim-flow">
             <div class="ga-step interim"><strong>Custom app package uploaded in Teams</strong><span>Apps, then Manage your apps, then Upload an app, where the tenant allows custom apps.</span></div>
             <div class="ga-arrow side" aria-hidden="true"></div>
-            <div class="ga-step interim"><strong>Same MCP endpoints on Azure</strong><span>The package points Copilot at the same two endpoints used in the runtime lane below.</span></div>
+            <div class="ga-step interim"><strong>Same MCP endpoints on Azure</strong><span>The package points Copilot at the same endpoints used in the runtime lane below.</span></div>
           </div>
         </div>
 
@@ -117,11 +117,12 @@
             <div class="ga-arrow" aria-hidden="true"></div>
             <div class="ga-step"><strong>2. Microsoft 365 Copilot</strong><span>Picks the connector tool that can answer the question.</span></div>
             <div class="ga-arrow" aria-hidden="true"></div>
-            <div class="ga-step azure"><strong>3. Our endpoints on Azure App Service</strong><span class="ga-note">Reached by a federated connector call over MCP (Streamable HTTP).</span><code>cra-tax-mcp-kvenk.<wbr>azurewebsites.net/api/mcp</code><code>restaurant-inspections-<wbr>mcp-kvenk.<wbr>azurewebsites.net/mcp</code></div>
+            <div class="ga-step azure"><strong>3. Our endpoints on Azure App Service</strong><span class="ga-note">Reached by a federated connector call over MCP (Streamable HTTP).</span><code>cra-tax-mcp-kvenk.<wbr>azurewebsites.net/api/mcp</code><code>restaurant-inspections-<wbr>mcp-kvenk.<wbr>azurewebsites.net/mcp</code><code>food-mcp-kvenk.<wbr>azurewebsites.net/mcp</code></div>
             <div class="ga-arrow" aria-hidden="true"></div>
             <div class="ga-data">
               <div class="ga-step data cra"><strong>CRA open data</strong><span>Registered charities and GST/HST statistics, read by the CRA Charity &amp; Tax service.</span></div>
               <div class="ga-step data rest"><strong>Toronto DineSafe open data</strong><span>Restaurant inspection results, read by the Restaurant Inspections service.</span></div>
+              <div class="ga-step data food"><strong>Canadian food open data</strong><span>CFIA food recalls, Statistics Canada food prices, Health Canada nutrients and Open Food Facts, read by the Canadian Food &amp; Safety service.</span></div>
             </div>
           </div>
           <p class="ga-return"><span aria-hidden="true">&#8617;</span> <strong>Live answer back:</strong> the data goes back to Microsoft 365 Copilot, which answers the user with citations. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview" title="Microsoft Learn source 2">(2)</a> Nothing is copied into Microsoft 365. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview" title="Microsoft Learn source 3">(3)</a></p>
@@ -129,7 +130,7 @@
 
         <figcaption>
           <p>The top lane happens once: the partner builds and submits a connector, Microsoft reviews it and lists it in the gallery, and each organization's admin decides whether to turn it on. The bottom lane happens every time someone asks a question: Copilot calls the connector live over MCP, the service reads the public data, and the answer comes back to the user.</p>
-          <p>Until our two connectors are listed, an organization can try them by uploading the custom app package in Teams, which reaches the same endpoints. The numbers in brackets link to the Microsoft Learn sources listed below.</p>
+          <p>Until our connectors are listed, an organization can try them by uploading the custom app package in Teams, which reaches the same endpoints. The numbers in brackets link to the Microsoft Learn sources listed below.</p>
         </figcaption>
       </figure>
 
@@ -147,7 +148,7 @@
             </ul>
           </div>
           <div class="money-col ideas">
-            <h4>Ideas for our two connectors <span class="idea-tag">Built as free previews · no paid plan exists</span></h4>
+            <h4>Ideas for CRA Charity &amp; Tax and Restaurant Inspections <span class="idea-tag">Built as free previews · no paid plan exists</span></h4>
             <p class="small">The product ideas below now work as <strong>Pro preview (free during preview)</strong> tools on the live connectors. Both connectors are still free: there is no paid tier, no billing and no sign-in.</p>
             <p><strong>CRA Charity &amp; Tax:</strong> <a href="cra-charity-tax.html#preview">bulk CSV exports for Excel</a> (up to 1,000 rows), a charity due-diligence report with a 2023 to 2025 trend, and watchlist changes across the yearly CRA lists.</p>
             <p><strong>Restaurant Inspections:</strong> <a href="restaurant-inspections.html#preview">operator and chain summaries</a> with a risk ranking, alerts since a date for a watchlist or area, and a second city: Montréal food safety convictions.</p>
@@ -157,7 +158,7 @@
       </div>
 
       <div class="status-note">
-        <p><strong>Where our two connectors stand:</strong> CRA Charity &amp; Tax and Restaurant Inspections are <strong>not listed in the Copilot Connection Gallery yet</strong>. They have not been submitted, because submission needs a Partner Center account enrolled in the Microsoft 365 and Copilot program, and that needs a work account. For now, they can be tried with the live demos on this site, or by uploading their app packages as custom apps where a tenant allows it.</p>
+        <p><strong>Where our connectors stand:</strong> CRA Charity &amp; Tax, Restaurant Inspections and Canadian Food &amp; Safety are <strong>not listed in the Copilot Connection Gallery yet</strong>. They have not been submitted, because submission needs a Partner Center account enrolled in the Microsoft 365 and Copilot program, and that needs a work account. For now, they can be tried with the live demos on this site, or by uploading their app packages as custom apps where a tenant allows it.</p>
         <p>Microsoft's documentation also describes a path that needs no gallery listing: a Global Administrator or AI Administrator can add an MCP server to their own tenant as a <strong>custom federated connector</strong> in the Microsoft 365 admin center (Copilot, Connectors, Gallery, Create a new connector, Connect to MCP server), and <strong>No Auth</strong> is one of the supported sign-in options. Our two endpoints are read-only and need no sign-in, so they fit that option. We haven't tested this in a tenant yet. See <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/set-up-custom-federated-connectors">Set up custom federated connectors</a>.</p>
       </div>
 
@@ -182,9 +183,9 @@
 
     <!-- ======================= 2. Our connectors ======================= -->
     <section class="panel" id="connectors" aria-labelledby="connectors-title">
-      <p class="kicker">2 · Our two connectors</p>
-      <h2 id="connectors-title">CRA Charity &amp; Tax and Restaurant Inspections</h2>
-      <p>Both are read-only connectors over Canadian public data. Each product page has its own demo, logo and colours, and guides for Excel and PowerPoint.</p>
+      <p class="kicker">2 · Our three connectors</p>
+      <h2 id="connectors-title">CRA Charity &amp; Tax, Restaurant Inspections and Canadian Food &amp; Safety</h2>
+      <p>All three are read-only connectors over Canadian public data. Each product page has its own demo, logo and colours, and guides for Excel and PowerPoint.</p>
       <div class="connector-cards">
         <a class="cc cra" href="cra-charity-tax.html">
           <img src="logo-cra.svg" width="72" height="72" alt="CRA Charity &amp; Tax logo">
@@ -204,6 +205,15 @@
             <span class="cc-more">Open the Restaurant Inspections page →</span>
           </span>
         </a>
+        <a class="cc food" href="food-data-safety.html">
+          <img src="logo-food.svg" width="72" height="72" alt="Canadian Food &amp; Safety logo">
+          <span class="cc-body">
+            <strong>Canadian Food &amp; Safety</strong>
+            <span class="cc-what">Answers questions about Canadian food recalls and allergy alerts, nutrients in common foods, packaged product ingredients and allergens, and Statistics Canada food prices.</span>
+            <span class="cc-eg"><em>Example:</em> "What peanut allergy alerts were issued in the last 90 days?"</span>
+            <span class="cc-more">Open the Canadian Food &amp; Safety page →</span>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -211,8 +221,8 @@
     <section class="panel purpose" id="purpose" aria-labelledby="purpose-title">
       <p class="kicker">3 · Purpose</p>
       <h2 id="purpose-title">Purpose of this tool, and why</h2>
-      <p><strong>Purpose:</strong> These connectors give people a simple way to ask questions about Canadian public data from inside Microsoft 365 Copilot. CRA Charity &amp; Tax covers registered charities and GST/HST statistics, and Restaurant Inspections covers Toronto DineSafe inspection results.</p>
-      <p><strong>Why:</strong> The source data is public, but it sits in large files that are awkward to search. With these connectors, someone can search charities, compare filings, check GST/HST figures, or look up a restaurant's inspection history, either in the browser demos on this site or by asking Microsoft 365 Copilot once the app package is installed. This site is the one place to learn about both products, try them on live data, and find the Copilot packages.</p>
+      <p><strong>Purpose:</strong> These connectors give people a simple way to ask questions about Canadian public data from inside Microsoft 365 Copilot. CRA Charity &amp; Tax covers registered charities and GST/HST statistics, Restaurant Inspections covers Toronto DineSafe inspection results, and Canadian Food &amp; Safety covers food recalls, allergy alerts, nutrition and food prices across Canada.</p>
+      <p><strong>Why:</strong> The source data is public, but it sits in large files that are awkward to search. With these connectors, someone can search charities, compare filings, check GST/HST figures, look up a restaurant's inspection history, or check recent allergy alerts and food prices, either in the browser demos on this site or by asking Microsoft 365 Copilot once the app package is installed. This site is the one place to learn about all three products, try them on live data, and find the Copilot packages.</p>
     </section>
 
     <!-- ======================= 4. Customers ======================= -->
@@ -221,28 +231,29 @@
       <h2 id="customers-title">Copilot chat, Excel and PowerPoint</h2>
       <ul class="use-list">
         <li><strong>Copilot chat:</strong> once the app package is uploaded in Microsoft Teams (Apps, Manage your apps, Upload an app), a person asks a question in plain language and Copilot answers from the connector's live data. This has not yet been tested in Copilot here.</li>
-        <li><strong>Excel:</strong> run a query on a product page and select <strong>Download for Excel (CSV)</strong>, then open the CSV in Excel to sort, filter, total or chart it. CRA Charity &amp; Tax also offers a JSON web API that Excel Power Query can load.</li>
+        <li><strong>Excel:</strong> run a query on a product page and select <strong>Download for Excel (CSV)</strong>, then open the CSV in Excel to sort, filter, total or chart it. CRA Charity &amp; Tax offers a JSON web API, and Canadian Food &amp; Safety offers live CSV links, that Excel Power Query can load.</li>
         <li><strong>PowerPoint:</strong> copy an Excel table or chart made from the CSV and paste it onto a slide.</li>
       </ul>
-      <p>Full steps: <a href="cra-charity-tax.html">CRA Charity &amp; Tax</a> · <a href="restaurant-inspections.html">Restaurant Inspections</a>.</p>
+      <p>Full steps: <a href="cra-charity-tax.html">CRA Charity &amp; Tax</a> · <a href="restaurant-inspections.html">Restaurant Inspections</a> · <a href="food-data-safety.html">Canadian Food &amp; Safety</a>.</p>
     </section>
 
     <!-- ======================= 5. The tech ======================= -->
     <section class="tech-head" id="tech" aria-labelledby="tech-title">
       <p class="kicker">5 · The tech</p>
       <h2 id="tech-title">How it is built</h2>
-      <p>Each product is a small Node.js web service on Azure App Service that loads its public data into memory and answers questions through <strong>MCP</strong> (Model Context Protocol) over Streamable HTTP. The two endpoints are:</p>
+      <p>Each product is a small Node.js web service on Azure App Service that loads its public data into memory and answers questions through <strong>MCP</strong> (Model Context Protocol) over Streamable HTTP. Canadian Food &amp; Safety also calls the Health Canada nutrient and Open Food Facts APIs live. The three endpoints are:</p>
       <ul>
         <li>CRA Charity &amp; Tax: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></li>
         <li>Restaurant Inspections: <code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></li>
+        <li>Canadian Food &amp; Safety: <code>https://food-mcp-kvenk.azurewebsites.net/mcp</code></li>
       </ul>
       <p>A Microsoft 365 app package (<code>manifest.json</code>, <code>declarativeAgent.json</code>, <code>mcpPlugin.json</code>, <code>mcp-tools.json</code>, and colour and outline icons) points Copilot at the matching endpoint. Jump to: <a href="#demo">live demo</a> · <a href="#m365">Microsoft 365 diagram</a> · <a href="#how">technical details</a> · <a href="#links">links and source code</a>.</p>
     </section>
 
     <section class="panel" id="demo" aria-labelledby="demo-title">
       <p class="kicker">Live demo</p>
-      <h2 id="demo-title">Try both connectors on live data</h2>
-      <p>Every result below comes straight from the live MCP services, sent from your browser with the same kind of MCP request Copilot uses.</p>
+      <h2 id="demo-title">Try the connectors on live data</h2>
+      <p>Every result below comes straight from the live MCP services, sent from your browser with the same kind of MCP request Copilot uses. Canadian Food &amp; Safety has its own live demo on <a href="food-data-safety.html#demo">its product page</a>.</p>
     </section>
 
     <!-- ======================= CRA demo ======================= -->
@@ -414,9 +425,9 @@
         </div>
         <div class="arch-col c3">
           <h4>3 · Service on Azure, hosted by Krishna</h4>
-          <div class="arch-box"><strong>Two MCP endpoints</strong><span>Azure App Service</span><code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code><code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></div>
+          <div class="arch-box"><strong>Three MCP endpoints</strong><span>Azure App Service</span><code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code><code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code><code>https://food-mcp-kvenk.azurewebsites.net/mcp</code></div>
           <div class="arch-box"><strong>Read-only tools</strong><span>The app package declares authentication type None.</span></div>
-          <div class="arch-box"><strong>Canadian public data</strong><span>CRA List of charities and GST/HST statistics; Toronto DineSafe inspections. Loaded by each service.</span></div>
+          <div class="arch-box"><strong>Canadian public data</strong><span>CRA List of charities and GST/HST statistics; Toronto DineSafe inspections; CFIA food recalls and Statistics Canada food prices. Loaded by each service. Canadian Food &amp; Safety also calls Health Canada and Open Food Facts APIs.</span></div>
           <div class="arch-box"><strong>Browser demos on this site</strong><span>Call the same MCP endpoints directly with POST, without Copilot.</span></div>
         </div>
       </div>
@@ -492,6 +503,16 @@
             <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
             <li><a href="https://github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot">Source</a></li>
             <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/restaurant-inspections-copilot-app.zip">Copilot app package (.zip)</a></li>
+          </ul>
+        <div>
+          <h3>Canadian Food &amp; Safety</h3>
+          <ul>
+            <li><a href="food-data-safety.html">Canadian Food &amp; Safety page on this site</a></li>
+            <li><a href="https://food-mcp-kvenk.azurewebsites.net/">Hosted demo</a></li>
+            <li><a href="https://food-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a></li>
+            <li><a href="https://food-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
+            <li><a href="https://github.com/KrishnaDistributedcomputing/food-mcp-copilot">Source</a></li>
+            <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/food-data-safety-copilot-app.zip">Copilot app package (.zip)</a></li>
           </ul>
         </div>
       </div>

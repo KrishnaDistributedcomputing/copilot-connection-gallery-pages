@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadian Food &amp; Safety: live demo, Excel, PowerPoint and Microsoft 365 guide</title>
+  <meta name="description" content="Live browser demo of the Canadian Food &amp; Safety Microsoft 365 Copilot connector: CFIA food recalls and allergy alerts, Canadian Nutrient File, Open Food Facts and Statistics Canada food prices, with CSV downloads for Excel.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="product.css">
+  <link rel="icon" type="image/svg+xml" href="logo-food.svg">
+</head>
+<body class="theme-food" data-product="food">
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <img src="logo-food.svg" width="84" height="84" alt="Canadian Food &amp; Safety logo: a white bowl with a check mark and a gold leaf, on slate navy to teal">
+        <div>
+          <p class="eyebrow">Microsoft 365 Copilot connector · Canadian public food data</p>
+          <h1>Canadian Food &amp; Safety</h1>
+          <p class="lead">Search Canadian food recalls and recent allergy alerts, look up nutrients in common foods, check a packaged product's ingredients and allergens, and compare food prices across Canada. Every result comes live from the connector's MCP service.</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Site">
+        <a href="index.html">All connectors</a>
+        <a href="cra-charity-tax.html">CRA Charity &amp; Tax</a>
+        <a href="restaurant-inspections.html">Restaurant Inspections</a>
+        <a href="food-data-safety.html" aria-current="page">Canadian Food &amp; Safety</a>
+        <a href="#demo">Live demo</a>
+        <a href="#m365">Microsoft 365</a>
+        <a href="#excel">Excel &amp; PowerPoint</a>
+        <a href="#package">Copilot package</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="demo" aria-labelledby="demo-title">
+      <p class="kicker">Working demo</p>
+      <h2 id="demo-title">Try Canadian Food &amp; Safety</h2>
+      <p><span class="status" id="status" data-state="idle">Not connected yet</span> <span class="small">MCP endpoint: <code>https://food-mcp-kvenk.azurewebsites.net/mcp</code></span></p>
+
+      <h3>Food recalls</h3>
+      <form class="row" id="recalls-form">
+        <label for="r-q">Product, brand or issue</label>
+        <input id="r-q" type="search" value="listeria" autocomplete="off">
+        <label for="r-hz" class="inline">Hazard</label>
+        <select id="r-hz"><option value="">Any</option><option>allergen</option><option>microbial</option><option>extraneous material</option><option>chemical</option><option>quality</option></select>
+        <label for="r-cl" class="inline">Class</label>
+        <select id="r-cl"><option value="">Any</option><option value="1">Class 1 (highest risk)</option><option value="2">Class 2</option><option value="3">Class 3</option></select>
+        <label for="r-lim" class="inline">Rows</label>
+        <select id="r-lim"><option>10</option><option>25</option><option>50</option></select>
+        <button type="submit">Search</button>
+      </form>
+      <p class="msg" id="recalls-msg" role="status"></p>
+      <div class="toolbar"><a class="csvlink" id="csv-recalls" href="https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=recalls">Download for Excel (CSV)</a><span class="small">Same search, up to 1,000 rows, straight from the service.</span></div>
+      <div class="tablewrap" id="recalls"></div>
+
+      <h3>Recent allergy alerts</h3>
+      <form class="row" id="allergy-form">
+        <label for="a-al">Allergen</label>
+        <select id="a-al"><option value="">All allergens</option><option>milk</option><option>egg</option><option>peanut</option><option>tree nut</option><option>wheat</option><option>gluten</option><option>soy</option><option>sesame</option><option>mustard</option><option>sulphites</option><option>fish</option><option>crustacean</option></select>
+        <label for="a-days" class="inline">Last</label>
+        <select id="a-days"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="365">12 months</option></select>
+        <button type="submit">List alerts</button>
+        <a class="csvlink" id="csv-allergy" href="https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=allergy_alerts&amp;days=90">Download for Excel (CSV)</a>
+      </form>
+      <p class="msg" id="allergy-msg" role="status"></p>
+      <div class="tablewrap" id="allergy"></div>
+
+      <h3>Food prices (Statistics Canada)</h3>
+      <form class="row" id="prices-form">
+        <label for="pr-q">Product</label>
+        <input id="pr-q" type="search" value="" placeholder="eggs, milk, ground beef (blank for all)" autocomplete="off">
+        <label for="pr-geo" class="inline">Place</label>
+        <select id="pr-geo"><option>Canada</option></select>
+        <button type="submit">Show prices</button>
+        <a class="csvlink" id="csv-prices" href="https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=prices">Download for Excel (CSV)</a>
+      </form>
+      <p class="msg" id="prices-msg" role="status"></p>
+      <div class="detail" id="trend-box" hidden><h4 id="trend-title">Price trend</h4><div id="trend-body"></div></div>
+      <div class="tablewrap" id="prices"></div>
+
+      <h3>Nutrition (Canadian Nutrient File)</h3>
+      <form class="row" id="nut-form">
+        <label for="n-q">Food</label>
+        <input id="n-q" type="search" value="lentils boiled" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <p class="msg" id="nut-msg" role="status"></p>
+      <div class="tablewrap" id="nut"></div>
+      <div class="detail" id="nut-detail" hidden><h4 id="nut-title">Nutrients</h4><div id="nut-body"></div></div>
+
+      <h3>Packaged product (Open Food Facts)</h3>
+      <form class="row" id="prod-form">
+        <label for="p-q">Barcode or product name</label>
+        <input id="p-q" type="search" value="0068100084245" autocomplete="off">
+        <label class="inline"><input type="checkbox" id="p-ca" checked> Sold in Canada (name search)</label>
+        <button type="submit">Look up</button>
+      </form>
+      <p class="msg" id="prod-msg" role="status"></p>
+      <div id="prod"></div>
+
+      <p class="small" id="info"></p>
+      <details class="tools">
+        <summary>MCP tools on this server (<span id="tools-count">…</span>)</summary>
+        <div class="tablewrap" id="tools"></div>
+      </details>
+      <details class="tools">
+        <summary>Last MCP request and response</summary>
+        <div class="split">
+          <div><h4>Request</h4><pre id="console-request" tabindex="0">No request yet.</pre></div>
+          <div><h4>Response <span class="small" id="console-meta"></span></h4><pre id="console-response" tabindex="0">No response yet.</pre></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel" id="tools-table" aria-labelledby="tt-title">
+      <p class="kicker">Nine read-only tools</p>
+      <h2 id="tt-title">What Copilot can ask</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Data</th><th>Try asking Copilot</th></tr></thead>
+          <tbody>
+            <tr><td><code>search_food_recalls</code></td><td>Food recalls and safety alerts</td><td>"Have there been any recalls of enoki mushrooms for Listeria?"</td></tr>
+            <tr><td><code>recent_allergy_alerts</code></td><td>Undeclared-allergen recalls</td><td>"What peanut allergy alerts were issued in the last 90 days?"</td></tr>
+            <tr><td><code>search_nutrition</code>, <code>get_food_nutrients</code></td><td>Canadian Nutrient File (live)</td><td>"How much protein and fibre is in boiled lentils?"</td></tr>
+            <tr><td><code>lookup_product_ingredients</code></td><td>Open Food Facts (live)</td><td>"What allergens are in Kraft smooth peanut butter?"</td></tr>
+            <tr><td><code>search_food_prices</code>, <code>food_price_trends</code></td><td>Statistics Canada monthly average retail prices</td><td>"Where in Canada is ground beef most expensive right now?"</td></tr>
+            <tr><td><code>export_food_csv</code></td><td>Any of the above as CSV</td><td>"Give me this month's food prices in Ontario as a spreadsheet."</td></tr>
+            <tr><td><code>get_dataset_info</code></td><td>Freshness and licences</td><td>"How current is the recall data?"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Every tool has a title and is marked read-only (<code>readOnlyHint: true</code>), as Microsoft's rules for gallery connectors require.</p>
+    </section>
+
+    <section class="panel" id="m365" aria-labelledby="m365-title">
+      <p class="kicker">Microsoft 365</p>
+      <h2 id="m365-title">How this fits with Microsoft 365</h2>
+      <p>Once the Copilot app package is uploaded, a person can ask Microsoft 365 Copilot a question in plain language, such as "Any sesame allergy alerts this month?" or "How much have egg prices gone up in Alberta?". Copilot calls the live MCP endpoint on Azure with the same kind of request the demo above sends, and answers from the returned public data.</p>
+      <p>The service is read-only and uses no sign-in of its own (authentication type None). It does not add an Excel add-in, a separate sign-in service, or a token store. Whether a particular Microsoft 365 app shows the uploaded agent depends on that app and the tenant's Copilot settings; this has not been tested here for each app.</p>
+      <div class="arch" role="img" aria-label="Architecture: a person asks Microsoft 365 Copilot, Copilot calls the Canadian Food and Safety MCP endpoint on Azure, which reads recall and price snapshots and calls the Health Canada and Open Food Facts APIs live.">
+        <div class="arch-col c1">
+          <h4>1 · Person using Microsoft 365</h4>
+          <div class="arch-box"><strong>Asks a question in Microsoft 365 Copilot</strong><span>Signs in with their work or school account.</span></div>
+          <div class="arch-box"><strong>Excel and PowerPoint files</strong><span>CSV downloads open in Excel; tables and charts can be copied into PowerPoint.</span></div>
+        </div>
+        <div class="arch-col c2">
+          <h4>2 · Microsoft 365 platform</h4>
+          <div class="arch-box"><strong>Microsoft 365 Copilot</strong><span>Chooses a connector tool, sends the request, and writes an answer from the returned data.</span></div>
+          <div class="arch-box"><strong>Copilot app package</strong><span>Uploaded as a custom app in Teams where the tenant allows it. It tells Copilot the MCP endpoint and tools.</span></div>
+          <div class="arch-box muted-box"><strong>Microsoft partner connectors gallery</strong><span>Not listed. This connector has not been submitted.</span></div>
+        </div>
+        <div class="arch-col c3">
+          <h4>3 · Service on Azure, hosted by Krishna</h4>
+          <div class="arch-box"><strong>Canadian Food &amp; Safety MCP endpoint</strong><span>Azure App Service</span><code>https://food-mcp-kvenk.azurewebsites.net/mcp</code></div>
+          <div class="arch-box"><strong>Snapshots in the service</strong><span>Recalls and Safety Alerts (food records) and Statistics Canada Table 18-10-0245-01, compacted to about 3 MB.</span></div>
+          <div class="arch-box"><strong>Live calls, cached briefly</strong><span>Health Canada Canadian Nutrient File API (6 hours) and Open Food Facts API (1 hour).</span></div>
+        </div>
+      </div>
+      <p class="arch-flow"><strong>Flow:</strong> the person asks (1) → Microsoft 365 Copilot picks a tool (2) → POST JSON-RPC <code>tools/call</code> to the MCP endpoint (3) → data comes back → Copilot writes the answer (2) → the person sees it (1).</p>
+    </section>
+
+    <section class="panel" id="excel" aria-labelledby="excel-title">
+      <p class="kicker">Excel and PowerPoint</p>
+      <h2 id="excel-title">Using Canadian Food &amp; Safety with Excel and PowerPoint</h2>
+      <p>The MCP endpoint is made for AI assistants and only answers POST requests. This service also has a plain GET CSV endpoint, so Excel can load results directly.</p>
+      <div class="option">
+        <h4>Option 1: Download a CSV</h4>
+        <ol class="steps">
+          <li>Run a search above and select <strong>Download for Excel (CSV)</strong>. The file comes from the service as UTF-8 CSV with a header row, so accents stay intact.</li>
+          <li>Open the file in Excel.</li>
+        </ol>
+      </div>
+      <div class="option">
+        <h4>Option 2: Load a live link with Power Query</h4>
+        <ol class="steps">
+          <li>In Excel, choose <strong>Data</strong>, then <strong>From Web</strong>.</li>
+          <li>Paste a link such as one of these, then choose <strong>Load</strong>. Use <strong>Refresh</strong> later to get the latest data.</li>
+        </ol>
+        <ul>
+          <li>Allergy alerts, last 90 days: <code>https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=allergy_alerts&amp;days=90</code></li>
+          <li>Latest food prices in Ontario: <code>https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=prices&amp;geography=Ontario</code></li>
+          <li>Monthly egg prices since 2017: <code>https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=price_history&amp;product=eggs</code></li>
+          <li>All nutrients for boiled lentils: <code>https://food-mcp-kvenk.azurewebsites.net/api/v1/export.csv?dataset=nutrients&amp;nutrients=all&amp;food_code=3393</code></li>
+        </ul>
+        <p class="small">Datasets: <code>recalls</code>, <code>allergy_alerts</code>, <code>prices</code>, <code>price_history</code>, <code>nutrition_search</code>, <code>nutrients</code>. Filters match the MCP tools, for example <code>query</code>, <code>hazard_type</code>, <code>allergen</code>, <code>recall_class</code>, <code>since</code>, <code>days</code>, <code>geography</code>, <code>month</code> and <code>limit</code> (up to 1,000). These links were tested as downloads; loading them inside Excel itself has not been tested here.</p>
+      </div>
+      <div class="option">
+        <h4>Using the results in PowerPoint</h4>
+        <ol class="steps">
+          <li>Open the CSV in Excel and insert a chart (Insert, then Charts). A price history makes a good line chart.</li>
+          <li>Copy the table or chart (Ctrl+C) and paste it on a PowerPoint slide (Ctrl+V).</li>
+          <li>You can also take a screenshot of a result on this page and insert it (Insert, Pictures).</li>
+        </ol>
+        <p class="small">There is no PowerPoint add-in. Microsoft lists PowerPoint support for these Copilot connectors as coming soon, so using the connector through Copilot inside PowerPoint is not described here.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="copilot-package" aria-labelledby="pkg-title">
+      <p class="kicker">Microsoft 365 Copilot</p>
+      <h2 id="pkg-title">Copilot app package</h2>
+      <div class="option" id="package">
+        <h4>Installing the Canadian Food &amp; Safety Copilot app package</h4>
+        <ol class="steps">
+          <li>Download the package: <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/food-data-safety-copilot-app.zip">food-data-safety-copilot-app.zip</a>.</li>
+          <li>In Microsoft Teams, open <strong>Apps</strong>, then <strong>Manage your apps</strong>, then <strong>Upload an app</strong>, and upload the zip file. Custom app upload must be allowed in your Microsoft 365 tenant.</li>
+          <li>Open Microsoft 365 Copilot, choose Canadian Food &amp; Safety from the agents list, and ask a question.</li>
+        </ol>
+        <p>The zip contains six files at its root: <code>color.png</code>, <code>declarativeAgent.json</code>, <code>manifest.json</code>, <code>mcpPlugin.json</code>, <code>mcp-tools.json</code> and <code>outline.png</code>. <code>mcpPlugin.json</code> points at <code>https://food-mcp-kvenk.azurewebsites.net/mcp</code> with authentication type None. The package has not been uploaded to a tenant as part of this build. Source: <a href="https://github.com/KrishnaDistributedcomputing/food-mcp-copilot">github.com/KrishnaDistributedcomputing/food-mcp-copilot</a>.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="about" aria-labelledby="about-title">
+      <p class="kicker">About</p>
+      <h2 id="about-title">About Canadian Food &amp; Safety</h2>
+      <p>Canadian Food &amp; Safety is a hosted, read-only connector over four public food sources. It runs on Azure and answers through MCP (Model Context Protocol). Opening the MCP URL in a browser sends a GET request, and the server answers with HTTP 405. That is expected and does not mean the service is down.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Data</th><th>Source</th><th>Licence</th></tr></thead>
+          <tbody>
+            <tr><td>Food recalls and allergy alerts</td><td><a href="https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3">Recalls and Safety Alerts</a>, Health Canada and the Canadian Food Inspection Agency</td><td><a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a></td></tr>
+            <tr><td>Nutrients in common foods</td><td><a href="https://open.canada.ca/data/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109">Canadian Nutrient File</a>, Health Canada</td><td>Open Government Licence – Canada</td></tr>
+            <tr><td>Packaged products</td><td><a href="https://world.openfoodfacts.org/data">Open Food Facts</a></td><td><a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a></td></tr>
+            <tr><td>Food prices</td><td><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">Statistics Canada, Table 18-10-0245-01</a></td><td><a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Recall dates are the "last updated" date on each official notice. Prices are monthly averages, published about two months later. Open Food Facts is volunteer-contributed, so check the label. Brand recall matches are by brand name only. This is not a government service and not medical, dietary or allergy advice.</p>
+      <h3>Links</h3>
+      <ul>
+        <li><a href="https://food-mcp-kvenk.azurewebsites.net/">Hosted demo</a> · <a href="https://food-mcp-kvenk.azurewebsites.net/health">Health check</a></li>
+        <li><a href="https://food-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a> · <a href="https://food-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
+        <li><a href="https://github.com/KrishnaDistributedcomputing/food-mcp-copilot">Source on GitHub</a></li>
+        <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/food-data-safety-copilot-app.zip">Copilot app package (.zip)</a></li>
+        <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> · <a href="index.html">All connectors</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Created by Krishna</p>
+    <p class="small">Contains information licensed under the Open Government Licence – Canada. Adapted from Statistics Canada, Table 18-10-0245-01; this does not constitute an endorsement by Statistics Canada of this product. Product data from Open Food Facts (ODbL). Not affiliated with Health Canada, the Canadian Food Inspection Agency, Statistics Canada or Open Food Facts.</p>
+  </footer>
+
+  <script src="food.js"></script>
+</body>
+</html>
