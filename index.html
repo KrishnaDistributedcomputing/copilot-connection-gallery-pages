@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot Connection Gallery: live demo and how it works</title>
+  <meta name="description" content="Working browser demo of two Microsoft 365 Copilot connector products, CRA Charity &amp; Tax and Restaurant Inspections, calling their live MCP services, plus a plain-language explanation of how the setup works.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Microsoft 365 Copilot connectors · live demo</p>
+      <h1>Copilot Connection Gallery</h1>
+      <p class="lead">Two hosted, read-only connectors over Canadian public data: <strong>CRA Charity &amp; Tax</strong> and <strong>Restaurant Inspections</strong>. Try real queries below. Every result on this page comes straight from the live MCP services.</p>
+      <nav aria-label="Sections">
+        <a href="#demo-cra">CRA Charity &amp; Tax demo</a>
+        <a href="#demo-restaurant">Restaurant Inspections demo</a>
+        <a href="#console">MCP console</a>
+        <a href="#how">How it works</a>
+        <a href="#links">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cards" aria-label="Products">
+      <article class="card">
+        <p class="kicker">CRA open data</p>
+        <h2>CRA Charity &amp; Tax</h2>
+        <p>About 79,000 registered charities from the CRA 2025 List of charities, with T3010 financials, plus CRA GST/HST statistics for 2020 to 2024.</p>
+        <p class="small">MCP endpoint: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></p>
+        <p><span class="status" id="status-cra" data-state="idle">Not connected yet</span></p>
+      </article>
+      <article class="card">
+        <p class="kicker">Toronto DineSafe</p>
+        <h2>Restaurant Inspections</h2>
+        <p>Toronto Public Health inspection results for about 21,000 food premises: latest status, full inspection history, infractions and recent enforcement.</p>
+        <p class="small">MCP endpoint: <code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></p>
+        <p><span class="status" id="status-restaurant" data-state="idle">Not connected yet</span></p>
+      </article>
+    </section>
+
+    <!-- ======================= CRA demo ======================= -->
+    <section class="panel" id="demo-cra" aria-labelledby="cra-title">
+      <p class="kicker">Working demo</p>
+      <h2 id="cra-title">CRA Charity &amp; Tax</h2>
+      <p>Search registered charities, open one to see its latest filed financials, and look at totals by province, category or designation, or the GST/HST tables.</p>
+
+      <form class="row" id="cra-search-form">
+        <label for="cra-query">Search charities</label>
+        <input id="cra-query" name="query" type="search" value="food bank" autocomplete="off">
+        <label for="cra-province" class="inline">Province</label>
+        <select id="cra-province">
+          <option value="">Any</option>
+          <option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option>
+          <option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option>
+          <option>QC</option><option>SK</option><option>YT</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <p class="msg" id="cra-search-msg" role="status"></p>
+      <div class="tablewrap" id="cra-results"></div>
+
+      <div class="detail" id="cra-detail" hidden>
+        <h3 id="cra-detail-title">Charity</h3>
+        <div id="cra-detail-body"></div>
+      </div>
+
+        <h3>Charity totals</h3>
+        <form class="row" id="cra-totals-form">
+          <label for="cra-groupby">Group by</label>
+          <select id="cra-groupby">
+            <option value="province">Province</option>
+            <option value="category">Category</option>
+            <option value="designation">Designation</option>
+          </select>
+          <button type="submit">Show totals</button>
+        </form>
+        <p class="msg" id="cra-totals-msg" role="status"></p>
+        <div class="tablewrap" id="cra-totals"></div>
+        <h3>GST/HST statistics</h3>
+        <form class="row" id="cra-gst-form">
+          <label for="cra-gst-breakdown">Breakdown</label>
+          <select id="cra-gst-breakdown">
+            <option value="jurisdiction">Jurisdiction</option>
+            <option value="sector">Sector</option>
+            <option value="legal_entity">Legal entity</option>
+          </select>
+          <button type="submit">Show table</button>
+        </form>
+        <p class="msg" id="cra-gst-msg" role="status"></p>
+        <div class="tablewrap" id="cra-gst"></div>
+
+      <details class="tools">
+        <summary>MCP tools on this server (<span id="cra-tools-count">…</span>)</summary>
+        <div id="cra-tools"></div>
+      </details>
+    </section>
+
+    <!-- ======================= Restaurant demo ======================= -->
+    <section class="panel" id="demo-restaurant" aria-labelledby="rest-title">
+      <p class="kicker">Working demo</p>
+      <h2 id="rest-title">Restaurant Inspections</h2>
+      <p>Search Toronto food premises, open one to see its inspection history and infractions, and list recent Conditional Pass and Closed results.</p>
+
+      <form class="row" id="rest-search-form">
+        <label for="rest-query">Search establishments</label>
+        <input id="rest-query" name="query" type="search" value="pizza" autocomplete="off">
+        <label for="rest-status" class="inline">Latest status</label>
+        <select id="rest-status">
+          <option value="">Any</option>
+          <option>Pass</option>
+          <option>Conditional Pass</option>
+          <option>Closed</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <p class="msg" id="rest-search-msg" role="status"></p>
+      <div class="tablewrap" id="rest-results"></div>
+
+      <div class="detail" id="rest-detail" hidden>
+        <h3 id="rest-detail-title">Inspection history</h3>
+        <div id="rest-detail-body"></div>
+      </div>
+
+      <h3>Recent enforcement</h3>
+      <form class="row" id="rest-enf-form">
+        <label for="rest-enf-status">Status</label>
+        <select id="rest-enf-status">
+          <option value="both">Conditional Pass and Closed</option>
+          <option>Conditional Pass</option>
+          <option>Closed</option>
+        </select>
+        <label for="rest-enf-days" class="inline">Last</label>
+        <select id="rest-enf-days">
+          <option value="7">7 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="90">90 days</option>
+        </select>
+        <button type="submit">List</button>
+      </form>
+      <p class="msg" id="rest-enf-msg" role="status"></p>
+      <div class="tablewrap" id="rest-enf"></div>
+
+      <p class="small" id="rest-info"></p>
+
+      <details class="tools">
+        <summary>MCP tools on this server (<span id="restaurant-tools-count">…</span>)</summary>
+        <div id="restaurant-tools"></div>
+      </details>
+    </section>
+
+    <!-- ======================= Console ======================= -->
+    <section class="panel" id="console" aria-labelledby="console-title">
+      <p class="kicker">Under the hood</p>
+      <h2 id="console-title">MCP console</h2>
+      <p>Every button above sends a JSON-RPC request with HTTP POST. The last request and response are shown here. You can also send your own request.</p>
+      <div class="split">
+        <div>
+          <h3>Last request</h3>
+          <pre id="console-request" tabindex="0">No request yet.</pre>
+        </div>
+        <div>
+          <h3>Last response <span class="small" id="console-meta"></span></h3>
+          <pre id="console-response" tabindex="0">No response yet.</pre>
+        </div>
+      </div>
+      <form id="console-form" class="row">
+        <label for="console-server">Server</label>
+        <select id="console-server">
+          <option value="cra">CRA Charity &amp; Tax</option>
+          <option value="restaurant">Restaurant Inspections</option>
+        </select>
+        <label for="console-method" class="inline">Method</label>
+        <select id="console-method">
+          <option value="tools/list">tools/list</option>
+          <option value="tools/call">tools/call</option>
+          <option value="initialize">initialize</option>
+          <option value="ping">ping</option>
+        </select>
+      </form>
+      <label for="console-params">Parameters (JSON)</label>
+      <textarea id="console-params" rows="4" spellcheck="false">{}</textarea>
+      <p><button type="button" id="console-send">Send request</button></p>
+    </section>
+
+    <!-- ======================= How it works ======================= -->
+    <section class="panel" id="how" aria-labelledby="how-title">
+      <p class="kicker">Explanation</p>
+      <h2 id="how-title">How all of this works</h2>
+
+      <h3>1. The two products and their data</h3>
+      <ul>
+        <li><strong>CRA Charity &amp; Tax</strong> serves public Canada Revenue Agency open data. The charity side comes from the <a href="https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8">CRA 2025 List of charities</a>: names, business numbers, locations, designation, category, and the financial lines from each charity's T3010 return. The tax side is the CRA GST/HST statistics tables for 2020 to 2024, by jurisdiction, sector or legal entity. The data is licensed under the Open Government Licence – Canada. (The hosted Azure gallery card currently labels this product "Canadian Charity &amp; Tax Data"; it is the same product.)</li>
+        <li><strong>Restaurant Inspections</strong> serves <a href="https://open.toronto.ca/dataset/dinesafe/">DineSafe</a>, the Toronto Public Health inspection records published on the City of Toronto open data portal. The data is licensed under the Open Government Licence – Toronto. All of its tools are read-only.</li>
+      </ul>
+      <p>Each product is a small Node.js web service on Azure App Service. On start-up it loads its open data into memory. It then answers questions through <strong>MCP</strong>, the Model Context Protocol, which is the standard way AI assistants such as Microsoft 365 Copilot call outside tools. Each service publishes a list of tools with typed inputs, and answers each tool call with structured data.</p>
+
+      <h3>2. How this demo page calls the MCP services</h3>
+      <ol>
+        <li>Your browser sends an HTTP <code>POST</code> to the MCP endpoint with a JSON-RPC body, for example <code>{"jsonrpc":"2.0","id":1,"method":"initialize","params":{…}}</code>. This is MCP over Streamable HTTP.</li>
+        <li>The page first calls <code>initialize</code>, which returns the server's name, version and protocol version. It then sends the <code>notifications/initialized</code> notice.</li>
+        <li>Next it calls <code>tools/list</code> to get each server's tools, and shows them under "MCP tools on this server".</li>
+        <li>When you press Search or another button, the page calls <code>tools/call</code> with the tool name and arguments, for example <code>{"name":"search_charities","arguments":{"query":"food bank"}}</code>. It then draws the returned data as a table.</li>
+      </ol>
+      <p>The page is plain HTML, CSS and JavaScript with no server of its own, and it holds no copy of the data. Because the page is on <code>github.io</code> and the services are on <code>azurewebsites.net</code>, the browser treats the calls as cross-origin. Both MCP servers allow this: they answer the browser's CORS preflight with <code>Access-Control-Allow-Origin: *</code>. The servers are stateless and need no sign-in. Responses arrive as JSON. If a server ever replied as a Server-Sent Events stream instead, the page would read the JSON out of the stream.</p>
+
+      <h3>3. How the Copilot app packages point at the MCP endpoints</h3>
+      <p>Each product also has a Microsoft 365 app package (a <code>.zip</code>). Inside it, <code>manifest.json</code> describes the app, and <code>mcpPlugin.json</code> declares a remote MCP server runtime. That runtime names the MCP endpoint URL and lists the tools Copilot may run:</p>
+      <pre class="code">{
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": { "type": "None" },
+      "spec": {
+        "url": "https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp",
+        "mcp_tool_description": { "file": "mcp-tools.json" }
+      },
+      "run_for_functions": ["search", "fetch", "search_establishments", ...]
+    }
+  ]
+}</pre>
+      <p>The CRA package points the same way at <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code>. A declarative agent file (<code>declarativeAgent.json</code>) tells Copilot when to use the connector and to cite the source and licence. When someone asks Copilot a question, Copilot picks a tool, sends the same kind of <code>tools/call</code> request this page sends, and writes its answer from the returned data. To try a package, upload it in Microsoft Teams under Apps, then Manage your apps, then Upload an app. Custom app upload must be allowed in your Microsoft 365 tenant.</p>
+
+      <h3>4. The hosted gallery</h3>
+      <p>The <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> is a small hosted page with one card per product. Each card links to that product's demo, MCP endpoint, privacy and terms pages and source code, and offers the app package download. Its <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html">support page</a> gives contact details. This GitHub Pages site adds a live, in-browser demo and this explanation.</p>
+
+      <h3>5. Source code</h3>
+      <ul>
+        <li>CRA Charity &amp; Tax: <a href="https://github.com/KrishnaDistributedcomputing/cra-tax-copilot">github.com/KrishnaDistributedcomputing/cra-tax-copilot</a></li>
+        <li>Restaurant Inspections: <a href="https://github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot">github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot</a></li>
+        <li>This demo site: <a href="https://github.com/KrishnaDistributedcomputing/copilot-connection-gallery-pages">github.com/KrishnaDistributedcomputing/copilot-connection-gallery-pages</a></li>
+      </ul>
+
+      <h3>6. Publication status</h3>
+      <p>These connectors are hosted by Krishna. They have <strong>not</strong> been submitted to Microsoft's partner connectors gallery, because the Partner Center account is not enrolled in the Microsoft 365 and Copilot program. Until then, the packages can be used by uploading them as custom apps where a tenant allows it.</p>
+
+      <h3>7. Trying the MCP endpoints yourself, and the browser "error"</h3>
+      <p>MCP clients talk to these endpoints with <code>POST</code>. From a terminal:</p>
+      <pre class="code">curl -X POST https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</pre>
+      <pre class="code">curl -X POST https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_establishments","arguments":{"query":"pizza","limit":3}}}'</pre>
+      <p>If you open an MCP endpoint in a browser, the browser sends a <code>GET</code> request. These servers do not open a streaming <code>GET</code> channel, so they answer with HTTP 405 and a message such as <code>{"error":"Use POST with a JSON-RPC body. This server does not open SSE streams."}</code>. <strong>That is expected and does not mean the service is down.</strong> To see the endpoint working from a browser, use the demos on this page.</p>
+    </section>
+
+    <!-- ======================= Links ======================= -->
+    <section class="panel" id="links" aria-labelledby="links-title">
+      <p class="kicker">Links</p>
+      <h2 id="links-title">All links</h2>
+      <div class="split">
+        <div>
+          <h3>CRA Charity &amp; Tax</h3>
+          <ul>
+            <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/">Hosted demo</a></li>
+            <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a></li>
+            <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
+            <li><a href="https://github.com/KrishnaDistributedcomputing/cra-tax-copilot">Source</a></li>
+            <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/cra-charity-tax-copilot-app.zip">Copilot app package (.zip)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Restaurant Inspections</h3>
+          <ul>
+            <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/">Hosted demo</a></li>
+            <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a></li>
+            <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
+            <li><a href="https://github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot">Source</a></li>
+            <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/restaurant-inspections-copilot-app.zip">Copilot app package (.zip)</a></li>
+          </ul>
+        </div>
+      </div>
+      <p>Gallery: <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> · <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/support.html">Support</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Created by Krishna</p>
+    <p class="small">Contains information licensed under the Open Government Licence – Canada and the Open Government Licence – Toronto. Not affiliated with the Canada Revenue Agency or the City of Toronto.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

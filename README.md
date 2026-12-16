@@ -1,0 +1,57 @@
+# Copilot Connection Gallery: live demo and how it works
+
+Public GitHub Pages site: https://krishnadistributedcomputing.github.io/copilot-connection-gallery-pages/
+
+This is a static site (plain HTML, CSS and JavaScript) that runs a working browser demo of two Microsoft 365 Copilot connector products and explains how the whole setup fits together.
+
+- **CRA Charity & Tax**: CRA 2025 List of charities (about 79,000 registered charities with T3010 financials) and CRA GST/HST statistics 2020 to 2024. MCP endpoint: https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp
+- **Restaurant Inspections**: Toronto Public Health DineSafe inspection records. MCP endpoint: https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp
+
+## What the demo does
+
+From the browser, the page calls the live MCP services with HTTP POST JSON-RPC (MCP over Streamable HTTP):
+
+1. initialize, then the notifications/initialized notice
+2. tools/list, shown under "MCP tools on this server"
+3. tools/call for each button
+
+CRA Charity & Tax:
+
+- Search charities by name or business number, optionally filtered by province (search_charities). The page loads "food bank" on open.
+- Open one charity for its address, designation, category, latest T3010 financial lines and programs (get_charity).
+- Charity totals by province, category or designation (charity_totals).
+- GST/HST 2024 summary table by jurisdiction, sector or legal entity (gst_hst_stats).
+
+Restaurant Inspections:
+
+- Search establishments by name, street or postal code, optionally by latest status (search_establishments). The page loads "pizza" on open.
+- Inspection history for one establishment, with infractions and severity (get_inspection_history).
+- Recent Conditional Pass and Closed inspections (list_recent_enforcement).
+- Dataset counts and date range (get_dataset_info).
+
+The MCP console shows the last JSON-RPC request and response, and lets you send your own request. JSON responses are read directly; if a server answers with a Server-Sent Events stream, the page reads the JSON-RPC message out of it. Errors are shown in the page.
+
+The site holds no copy of the data and no secrets. The servers allow cross-origin browser calls (Access-Control-Allow-Origin: *).
+
+## Why opening an MCP endpoint in a browser shows an error
+
+A browser opens a URL with GET. These servers expect POST with a JSON-RPC body and do not open a streaming GET channel, so they answer GET with HTTP 405 and a message such as "Use POST with a JSON-RPC body." That is expected and does not mean the service is down.
+
+## Publication status
+
+These connectors are hosted by Krishna. They have not been submitted to Microsoft's partner connectors gallery, because the Partner Center account is not enrolled in the Microsoft 365 and Copilot program.
+
+## Files
+
+- index.html: demo and explanation
+- app.js: browser MCP client and rendering
+- styles.css: shared brand colours (navy #062f65, teal #008286 and #01675a, gold #c39f65 sparingly)
+- .nojekyll: serve files as they are
+
+## Related links
+
+- Gallery: https://copilot-connection-gallery-kvenk.azurewebsites.net/
+- CRA source: https://github.com/KrishnaDistributedcomputing/cra-tax-copilot
+- Restaurant source: https://github.com/KrishnaDistributedcomputing/restaurant-inspections-copilot
+
+Created by Krishna.
