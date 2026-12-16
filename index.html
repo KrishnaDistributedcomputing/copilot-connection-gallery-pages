@@ -17,6 +17,8 @@
       <p class="lead">This page explains what Microsoft's Copilot Connection Gallery is, introduces two connectors designed for it, <strong>CRA Charity &amp; Tax</strong> and <strong>Restaurant Inspections</strong>, and then describes the tech behind them.</p>
       <nav aria-label="Sections">
         <a href="#gallery">1. The Copilot Connection Gallery</a>
+        <a href="#gallery-architecture" class="sub">Architecture</a>
+        <a href="#money" class="sub">How partners make money</a>
         <a href="#connectors">2. Our two connectors</a>
         <a href="#purpose">3. Purpose</a>
         <a href="#customers">4. How customers use it</a>
@@ -81,6 +83,79 @@
         </div>
       </div>
 
+      <figure class="garch" id="gallery-architecture" aria-labelledby="garch-title">
+        <h3 id="garch-title">Architecture: how a connector gets published, turned on and used</h3>
+
+        <div class="ga-lane ga-publish">
+          <p class="ga-lane-title"><span class="ga-tag">Lane 1</span> Publish and enable <span class="ga-when">one time</span></p>
+          <ol class="ga-steps">
+            <li class="ga-step partner"><strong>1. Partner builds the connector</strong><span>Krishna builds a remote MCP server for each product and packages it.</span></li>
+            <li class="ga-arrow" aria-hidden="true"></li>
+            <li class="ga-step pending"><strong>2. Partner Center submission</strong><span>The partner submits the connector through Microsoft Partner Center. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Microsoft Learn source 5">(5)</a></span><span class="ga-pill">Our two: not yet submitted</span></li>
+            <li class="ga-arrow" aria-hidden="true"></li>
+            <li class="ga-step"><strong>3. Microsoft review</strong><span>Microsoft checks the metadata, assets and technical requirements. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Microsoft Learn source 5">(5)</a></span></li>
+            <li class="ga-arrow" aria-hidden="true"></li>
+            <li class="ga-step"><strong>4. Copilot Connection Gallery listing</strong><span>After approval, Microsoft adds the connector to the gallery for Microsoft 365 Copilot tenants. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Microsoft Learn source 5">(5)</a> <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery-partners" title="Microsoft Learn source 1">(1)</a></span></li>
+            <li class="ga-arrow" aria-hidden="true"></li>
+            <li class="ga-step"><strong>5. Tenant admin turns it on</strong><span>In the Microsoft 365 admin center, the admin enables the connector for users or groups. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Microsoft Learn source 5">(5)</a> <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/manage-federated-connectors" title="Microsoft Learn source 4">(4)</a></span></li>
+          </ol>
+        </div>
+
+        <div class="ga-lane ga-interim">
+          <p class="ga-lane-title"><span class="ga-tag">Today</span> Interim path, without the gallery</p>
+          <div class="ga-interim-flow">
+            <div class="ga-step interim"><strong>Custom app package uploaded in Teams</strong><span>Apps, then Manage your apps, then Upload an app, where the tenant allows custom apps.</span></div>
+            <div class="ga-arrow side" aria-hidden="true"></div>
+            <div class="ga-step interim"><strong>Same MCP endpoints on Azure</strong><span>The package points Copilot at the same two endpoints used in the runtime lane below.</span></div>
+          </div>
+        </div>
+
+        <div class="ga-lane ga-runtime">
+          <p class="ga-lane-title"><span class="ga-tag">Lane 2</span> Runtime <span class="ga-when">each question</span></p>
+          <div class="ga-rt">
+            <div class="ga-step user"><strong>1. User asks a question</strong><span>A user with a Microsoft 365 Copilot licence asks in Copilot Chat, Word or Excel. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview" title="Microsoft Learn source 3">(3)</a></span><span class="ga-pill soon">PowerPoint: coming soon <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Microsoft Learn source 5">(5)</a></span></div>
+            <div class="ga-arrow" aria-hidden="true"></div>
+            <div class="ga-step"><strong>2. Microsoft 365 Copilot</strong><span>Picks the connector tool that can answer the question.</span></div>
+            <div class="ga-arrow" aria-hidden="true"></div>
+            <div class="ga-step azure"><strong>3. Our endpoints on Azure App Service</strong><span class="ga-note">Reached by a federated connector call over MCP (Streamable HTTP).</span><code>cra-tax-mcp-kvenk.<wbr>azurewebsites.net/api/mcp</code><code>restaurant-inspections-<wbr>mcp-kvenk.<wbr>azurewebsites.net/mcp</code></div>
+            <div class="ga-arrow" aria-hidden="true"></div>
+            <div class="ga-data">
+              <div class="ga-step data cra"><strong>CRA open data</strong><span>Registered charities and GST/HST statistics, read by the CRA Charity &amp; Tax service.</span></div>
+              <div class="ga-step data rest"><strong>Toronto DineSafe open data</strong><span>Restaurant inspection results, read by the Restaurant Inspections service.</span></div>
+            </div>
+          </div>
+          <p class="ga-return"><span aria-hidden="true">&#8617;</span> <strong>Live answer back:</strong> the data goes back to Microsoft 365 Copilot, which answers the user with citations. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview" title="Microsoft Learn source 2">(2)</a> Nothing is copied into Microsoft 365. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview" title="Microsoft Learn source 3">(3)</a></p>
+        </div>
+
+        <figcaption>
+          <p>The top lane happens once: the partner builds and submits a connector, Microsoft reviews it and lists it in the gallery, and each organization's admin decides whether to turn it on. The bottom lane happens every time someone asks a question: Copilot calls the connector live over MCP, the service reads the public data, and the answer comes back to the user.</p>
+          <p>Until our two connectors are listed, an organization can try them by uploading the custom app package in Teams, which reaches the same endpoints. The numbers in brackets link to the Microsoft Learn sources listed below.</p>
+        </figcaption>
+      </figure>
+
+      <div class="money" id="money">
+        <h3>How partners make money</h3>
+        <p><strong>Both of our connectors, CRA Charity &amp; Tax and Restaurant Inspections, are free to use today.</strong> We found no official Microsoft page that says a connector listing in the gallery can itself be sold or paid for. The Partner Center submission steps do include "pricing and availability", but they do not explain what that means for connectors. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Source 5">(5)</a> What Microsoft does document is selling a paid service that sits behind a free Microsoft 365 app: "Your app is free for your customers to download but requires a license to your service." <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/monetize-addins-through-microsoft-commercial-marketplace" title="Source 7">(7)</a> So, as far as the sources show, the connector listing is free to customers, and the money comes from what surrounds it.</p>
+        <div class="money-grid">
+          <div class="money-col">
+            <h4>Ways a partner can earn</h4>
+            <ul>
+              <li><strong>A paid product or data service behind the connector.</strong> Microsoft says Microsoft 365 and Copilot agents "can be monetized using a linked SaaS offer". <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release" title="Source 6">(6)</a> A SaaS offer can link to related Microsoft 365 apps, such as Teams apps, so customers can find the service and the app together. <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/plan-saas-offer" title="Source 10">(10)</a> This is how premium data, higher limits or an enterprise service could be sold. Federated connectors can use OAuth 2.0 for authenticated scenarios, where users connect with their own credentials. <a class="ga-src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector" title="Source 5">(5)</a></li>
+              <li><strong>A SaaS offer on Microsoft Marketplace.</strong> Partners sell subscriptions through Partner Center. <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/monetize-addins-through-microsoft-commercial-marketplace" title="Source 7">(7)</a> <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/plan-saas-offer" title="Source 10">(10)</a> Listing is free: "there's no cost to publish offers in Microsoft Marketplace." Microsoft charges "a 3% standard store service fee when customers purchase your transact offer". <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-faq-publisher-guide" title="Source 8">(8)</a> <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-commercial-transaction-capabilities-and-considerations" title="Source 9">(9)</a></li>
+              <li><strong>Services for tenants.</strong> Microsoft Marketplace has professional service offers for assessment, implementation, proof of concept, workshops and customer support. These can be sold for the partner's own software and are sold through private offers. <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/plan-professional-service-offer" title="Source 11">(11)</a> A partner could offer setup, custom connectors, support plans or consulting this way or directly.</li>
+              <li><strong>Co-sell and partner program benefits.</strong> Co-selling means working with Microsoft sales teams and other partners on joint sales, including sharing leads. SaaS offers can qualify for Azure IP co-sell eligibility, which lets sales through Marketplace count toward customers' Azure consumption commitments. <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/referrals/co-sell-overview" title="Source 12">(12)</a> ISV Success, part of the Microsoft AI Cloud Partner Program, offers benefits such as Azure credits, technical consultations and marketing help to eligible software companies. <a class="ga-src" href="https://learn.microsoft.com/en-us/partner-center/membership/isv-success" title="Source 13">(13)</a></li>
+            </ul>
+          </div>
+          <div class="money-col ideas">
+            <h4>Ideas for our two connectors <span class="idea-tag">Ideas only, not current offerings</span></h4>
+            <p class="small">These are possible future ideas. None of them exists today, and both connectors are free.</p>
+            <p><strong>CRA Charity &amp; Tax:</strong> a pro tier with bulk exports for analysts, charity due-diligence reports for grant-makers and donors, and alerts when a charity's filing or status changes.</p>
+            <p><strong>Restaurant Inspections:</strong> inspection alerts for multi-location operators, insurers or food-delivery platforms, and coverage of more cities beyond Toronto.</p>
+            <p><strong>Either connector:</strong> setup help, custom connectors for an organization's own data, and support plans for tenants.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="status-note">
         <p><strong>Where our two connectors stand:</strong> CRA Charity &amp; Tax and Restaurant Inspections are <strong>not listed in the Copilot Connection Gallery yet</strong>. They have not been submitted, because submission needs a Partner Center account enrolled in the Microsoft 365 and Copilot program, and that needs a work account. For now, they can be tried with the live demos on this site, or by uploading their app packages as custom apps where a tenant allows it.</p>
       </div>
@@ -92,6 +167,14 @@
         <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview">Federated connectors overview</a> (Microsoft Learn)</li>
         <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/manage-federated-connectors">Manage federated connector availability</a> (Microsoft Learn)</li>
         <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/submit-federated-connector">Submit a federated Microsoft 365 Copilot connector</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release">Publish and release your AI app or agent on Microsoft Marketplace</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/monetize-addins-through-microsoft-commercial-marketplace">Monetize your Microsoft 365 add-in or app through Microsoft Marketplace</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-faq-publisher-guide">Microsoft Marketplace FAQ for publishers</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-commercial-transaction-capabilities-and-considerations">Microsoft Marketplace transact capabilities</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/plan-saas-offer">Plan a SaaS offer for Microsoft Marketplace</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/marketplace-offers/plan-professional-service-offer">Plan a professional service offer</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/referrals/co-sell-overview">Co-sell with Microsoft sales teams and partners overview</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/partner-center/membership/isv-success">Build and publish with ISV Success</a> (Microsoft Learn)</li>
       </ol>
     </section>
 
@@ -311,6 +394,7 @@
     <section class="panel tech-sub" id="m365" aria-labelledby="m365-title">
       <p class="kicker">Microsoft 365</p>
       <h2 id="m365-title">How this fits with Microsoft 365</h2>
+      <p class="small see-also">For the gallery view, with the publish-and-enable steps and the interim path, see the <a href="#gallery-architecture">architecture diagram in section 1</a>.</p>
       <p>Microsoft 365 is where customers use these connectors. Once the Copilot app package is uploaded, a person can ask Microsoft 365 Copilot a question in plain language, such as "Which food banks in Ontario have the highest revenue?" or "Did this Toronto restaurant pass its last inspection?". Copilot calls the live MCP endpoint on Azure with the same kind of request the demos on this site send, and answers from the returned public data.</p>
       <p>Both services are read-only and use no sign-in of their own (authentication type None). Whether a particular Microsoft 365 app shows the uploaded agent depends on that app and the tenant's Copilot settings; this has not been tested here for each app.</p>
       <div class="arch" role="img" aria-label="Architecture: a person asks Microsoft 365 Copilot, Copilot calls the MCP endpoint on Azure, and the connector is added through the app package.">
