@@ -1,0 +1,69 @@
+/* Product pages. Theme colours are set per page with body.theme-cra / body.theme-restaurant. */
+body.theme-cra { --brand:#062f65; --brand2:#0b4488; --accent:#c39f65; --accent-ink:#6b5426; --soft:#f7f1e4; --btn:#062f65; --btn-hover:#0b4488; --link:#062f65; --bg:#f6f7fa; }
+body.theme-restaurant { --brand:#01675a; --brand2:#008286; --accent:#7fd1c8; --accent-ink:#01564b; --soft:#e6f3f2; --btn:#008286; --btn-hover:#01675a; --link:#01675a; --bg:#f3f8f8; }
+body[class*="theme-"] { background: var(--bg); }
+body[class*="theme-"] header { background: var(--brand); border-bottom: 5px solid var(--accent); }
+body[class*="theme-"] h2, body[class*="theme-"] h3 { color: var(--brand); }
+body[class*="theme-"] a { color: var(--link); }
+body[class*="theme-"] .kicker { color: var(--accent-ink); }
+body[class*="theme-"] header .kicker, body[class*="theme-"] .eyebrow { color: var(--accent); }
+body[class*="theme-"] button { background: var(--btn); }
+body[class*="theme-"] button:hover, body[class*="theme-"] button:focus { background: var(--btn-hover); }
+body[class*="theme-"] button.link { background: none; color: var(--link); }
+body[class*="theme-"] button.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand); padding: 7px 14px; }
+body[class*="theme-"] button.secondary:hover, body[class*="theme-"] button.secondary:focus { background: var(--soft); }
+body[class*="theme-"] button:disabled { opacity: .5; cursor: not-allowed; }
+body[class*="theme-"] th { background: var(--soft); color: var(--brand); }
+body[class*="theme-"] .detail { border-left-color: var(--accent); background: var(--soft); }
+body[class*="theme-"] .panel { border-top: 4px solid var(--brand2); }
+body[class*="theme-"] .badge { background: var(--soft); color: var(--accent-ink); }
+
+.brand { display: flex; align-items: center; gap: 18px; }
+.brand img { width: 84px; height: 84px; flex: none; border-radius: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.brand h1 { margin: 0 0 6px; }
+.topnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+body[class*="theme-"] .topnav a, .topnav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 5px 12px; font-size: 14px; }
+body[class*="theme-"] .topnav a[aria-current="page"], .topnav a[aria-current="page"] { background: #fff; color: var(--brand); font-weight: 650; }
+.topnav a:hover, .topnav a:focus { background: rgba(255,255,255,.16); }
+.topnav a[aria-current="page"]:hover { background: #fff; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 4px; }
+.toolbar .small { flex: 1 1 200px; }
+h4 { margin: 14px 0 6px; color: var(--brand, #062f65); }
+.steps { padding-left: 22px; }
+.steps li { margin-bottom: 6px; }
+.option { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 12px 0; background: #fff; }
+.option h4 { margin-top: 0; }
+pre.m { background: #f0f5f6; color: var(--ink); border: 1px solid var(--line); max-height: none; }
+.product-links { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.product-links .pl { display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-decoration: none; background: #fff; }
+.product-links .pl img { width: 60px; height: 60px; flex: none; }
+.product-links .pl strong { display: block; font-size: 17px; }
+.product-links .pl.cra { border-left: 6px solid #062f65; }
+.product-links .pl.cra strong { color: #062f65; }
+.product-links .pl.restaurant { border-left: 6px solid #008286; }
+.product-links .pl.restaurant strong { color: #01675a; }
+.product-links .pl span { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 820px) {
+  .brand img { width: 60px; height: 60px; }
+  .product-links { grid-template-columns: 1fr; }
+}
+
+/* Microsoft 365 architecture diagram */
+.arch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 10px; }
+.arch-col { border: 2px dashed var(--line); border-radius: 14px; padding: 12px; background: #fbfcfd; display: flex; flex-direction: column; gap: 10px; }
+.arch-col.c1 { border-color: #8aa0b8; }
+.arch-col.c2 { border-color: #062f65; }
+.arch-col.c3 { border-color: #008286; }
+.arch-col h4 { margin: 0 0 2px; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: var(--navy); }
+.arch-col.c3 h4 { color: #01675a; }
+.arch-box { background: #fff; border: 1px solid var(--line); border-left: 5px solid #062f65; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+.arch-col.c3 .arch-box { border-left-color: #008286; }
+.arch-box strong { display: block; color: var(--ink); }
+.arch-box span { display: block; color: var(--muted); }
+.arch-box code { display: block; margin-top: 4px; }
+.arch-box.muted-box { border-left-color: #c39f65; background: #fdfaf4; }
+.arch-flow { font-size: 14px; }
+.purpose { border-left: 6px solid #c39f65; }
+@media (max-width: 900px) { .arch { grid-template-columns: 1fr; } }

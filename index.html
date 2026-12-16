@@ -7,6 +7,7 @@
   <meta name="description" content="Working browser demo of two Microsoft 365 Copilot connector products, CRA Charity &amp; Tax and Restaurant Inspections, calling their live MCP services, plus a plain-language explanation of how the setup works.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="product.css">
 </head>
 <body>
   <header>
@@ -18,13 +19,41 @@
         <a href="#demo-cra">CRA Charity &amp; Tax demo</a>
         <a href="#demo-restaurant">Restaurant Inspections demo</a>
         <a href="#console">MCP console</a>
+        <a href="#purpose">Purpose</a>
         <a href="#how">How it works</a>
+        <a href="#m365">Microsoft 365</a>
+        <a href="#office">Excel &amp; PowerPoint</a>
         <a href="#links">Links</a>
+        <a href="cra-charity-tax.html">CRA Charity &amp; Tax page</a>
+        <a href="restaurant-inspections.html">Restaurant Inspections page</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
+<section class="panel purpose" id="purpose" aria-labelledby="purpose-title">
+      <p class="kicker">Purpose</p>
+      <h2 id="purpose-title">Purpose of this tool, and why</h2>
+      <p><strong>Purpose:</strong> The Copilot Connection Gallery gives people a simple way to ask questions about Canadian public data from inside Microsoft 365. It brings together two read-only connectors: CRA Charity &amp; Tax, which covers registered charities and GST/HST statistics, and Restaurant Inspections, which covers Toronto DineSafe inspection results.</p>
+      <p><strong>Why:</strong> The source data is public, but it sits in large files that are awkward to search. These connectors let someone search charities, compare filings, check GST/HST figures, or look up a restaurant's inspection history from a browser demo, or by asking Microsoft 365 Copilot once the app package is installed. The gallery is the one place to try both products, see live results, and download the Copilot packages.</p>
+    </section>
+
+        <section class="panel" id="product-pages" aria-labelledby="pp-title">
+      <p class="kicker">Product pages</p>
+      <h2 id="pp-title">One page per connector</h2>
+      <p>Each product also has its own page with its own logo and colours, a working demo of that product, and guides to using its results in Excel and PowerPoint and to how it fits with Microsoft 365.</p>
+      <div class="product-links">
+        <a class="pl cra" href="cra-charity-tax.html">
+          <img src="logo-cra.svg" width="60" height="60" alt="">
+          <span><strong>CRA Charity &amp; Tax</strong>Live demo, CSV download for Excel, Power Query steps, PowerPoint steps, and Microsoft 365 overview.</span>
+        </a>
+        <a class="pl restaurant" href="restaurant-inspections.html">
+          <img src="logo-restaurant.svg" width="60" height="60" alt="">
+          <span><strong>Restaurant Inspections</strong>Live demo, CSV download for Excel, PowerPoint steps, Copilot package steps, and Microsoft 365 overview.</span>
+        </a>
+      </div>
+    </section>
+
     <section class="cards" aria-label="Products">
       <article class="card">
         <p class="kicker">CRA open data</p>
@@ -186,6 +215,48 @@
       <p><button type="button" id="console-send">Send request</button></p>
     </section>
 
+<section class="panel" id="m365" aria-labelledby="m365-title">
+      <p class="kicker">Microsoft 365</p>
+      <h2 id="m365-title">How this fits with Microsoft 365</h2>
+      <p>Microsoft 365 is where customers use these connectors. Once the Copilot app package is uploaded, a person can ask Microsoft 365 Copilot a question in plain language, such as "Which food banks in Ontario have the highest revenue?" or "Did this Toronto restaurant pass its last inspection?". Copilot calls the live MCP endpoint on Azure with the same kind of request the demos on this site send, and answers from the returned public data. The hosted <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> and this site are where people find the packages and try the connectors first.</p>
+      <p>Both services are read-only and use no sign-in of their own (authentication type None). They do not add an Excel add-in, a separate sign-in service, or a token store. Whether a particular Microsoft 365 app shows the uploaded agent depends on that app and the tenant's Copilot settings; this has not been tested here for each app.</p>
+      <div class="arch" role="img" aria-label="Architecture: a person asks Microsoft 365 Copilot, Copilot calls the MCP endpoint on Azure, and the connector is added through the hosted gallery and app package.">
+        <div class="arch-col c1">
+          <h4>1 · Person using Microsoft 365</h4>
+          <div class="arch-box"><strong>Asks a question in Microsoft 365 Copilot</strong><span>Signs in with their work or school account.</span></div>
+          <div class="arch-box"><strong>Where the question is asked</strong><span>Microsoft 365 Copilot, or Copilot in Teams, Outlook, Word or Excel where Copilot is available to that user.</span></div>
+          <div class="arch-box"><strong>Excel and PowerPoint files</strong><span>Results downloaded as CSV open in Excel; tables and charts can be copied into PowerPoint.</span></div>
+        </div>
+        <div class="arch-col c2">
+          <h4>2 · Microsoft 365 platform</h4>
+          <div class="arch-box"><strong>Microsoft 365 Copilot</strong><span>Chooses a connector tool, sends the request, and writes an answer from the returned data.</span></div>
+          <div class="arch-box"><strong>Copilot app package</strong><span>Uploaded as a custom app in Teams (Apps, Manage your apps, Upload an app) where the tenant allows it. It tells Copilot the MCP endpoint and tools.</span></div>
+          <div class="arch-box muted-box"><strong>Microsoft partner connectors gallery</strong><span>Not listed. These connectors have not been submitted, because Partner Center is not enrolled in the Microsoft 365 and Copilot program.</span></div>
+        </div>
+        <div class="arch-col c3">
+          <h4>3 · Service on Azure, hosted by Krishna</h4>
+          <div class="arch-box"><strong>Two MCP endpoints</strong><span>Azure App Service</span><code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code><code>https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp</code></div>
+          <div class="arch-box"><strong>No sign-in to the service</strong><span>Read-only tools. The app package declares authentication type None, so there is no token store or sign-in step.</span></div>
+          <div class="arch-box"><strong>Canadian public data</strong><span>CRA List of charities and GST/HST statistics; Toronto DineSafe inspections. Loaded by each service.</span></div>
+          <div class="arch-box"><strong>Browser demos on this site</strong><span>Call the same MCP endpoints directly with POST, without Copilot.</span></div>
+        </div>
+      </div>
+      <p class="arch-flow"><strong>Flow:</strong> the person asks (1) → Microsoft 365 Copilot picks a tool (2) → POST JSON-RPC <code>tools/call</code> to the MCP endpoint (3) → data comes back → Copilot writes the answer (2) → the person sees it (1).</p>
+    </section>
+
+        <section class="panel" id="office" aria-labelledby="office-title">
+      <p class="kicker">Excel and PowerPoint</p>
+      <h2 id="office-title">Using the results in Excel and PowerPoint</h2>
+      <p>The MCP endpoints only answer HTTP POST requests with a JSON-RPC body, so Excel cannot open an MCP URL like a normal file. The practical path is a CSV file:</p>
+      <ol class="steps">
+        <li>Open the <a href="cra-charity-tax.html">CRA Charity &amp; Tax</a> or <a href="restaurant-inspections.html">Restaurant Inspections</a> page and run a query.</li>
+        <li>Select <strong>Download for Excel (CSV)</strong>. The file is built in your browser from the live MCP response.</li>
+        <li>Open the CSV in Excel to sort, filter, total or chart the rows.</li>
+        <li>For PowerPoint, copy the Excel table or chart and paste it onto a slide.</li>
+      </ol>
+      <p>CRA Charity &amp; Tax also has a read-only JSON web API that Excel Power Query can load with GET, for example <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/charities?q=food%20bank&amp;limit=50</code>. Restaurant Inspections has no GET search API, so CSV download is the main route; the full <a href="https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/b6b4f3fb-2e2c-47e7-931d-b87d22806948/resource/af0f5b8a-4b73-4a50-8781-65e949792b40/download/dinesafe.csv">DineSafe CSV</a> from the City of Toronto can also be opened in Excel. Each product page has the full steps.</p>
+    </section>
+
     <!-- ======================= How it works ======================= -->
     <section class="panel" id="how" aria-labelledby="how-title">
       <p class="kicker">Explanation</p>
@@ -258,6 +329,7 @@
         <div>
           <h3>CRA Charity &amp; Tax</h3>
           <ul>
+            <li><a href="cra-charity-tax.html">CRA Charity &amp; Tax page on this site</a></li>
             <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/">Hosted demo</a></li>
             <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a></li>
             <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
@@ -268,6 +340,7 @@
         <div>
           <h3>Restaurant Inspections</h3>
           <ul>
+            <li><a href="restaurant-inspections.html">Restaurant Inspections page on this site</a></li>
             <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/">Hosted demo</a></li>
             <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a></li>
             <li><a href="https://restaurant-inspections-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>

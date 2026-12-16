@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRA Charity &amp; Tax: live demo, Excel, PowerPoint and Microsoft 365 guide</title>
+  <meta name="description" content="Live browser demo of the CRA Charity &amp; Tax Microsoft 365 Copilot connector, with CSV download for Excel and a guide to using the data in Excel.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="product.css">
+  <link rel="icon" type="image/svg+xml" href="logo-cra.svg">
+</head>
+<body class="theme-cra" data-product="cra">
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <img src="logo-cra.svg" width="84" height="84" alt="CRA Charity &amp; Tax logo: a gold maple leaf above white columns on deep navy">
+        <div>
+          <p class="eyebrow">Microsoft 365 Copilot connector · CRA open data</p>
+          <h1>CRA Charity &amp; Tax</h1>
+          <p class="lead">Search about 79,000 registered Canadian charities, open a charity's latest filed financials, and look up charity totals and GST/HST statistics. Every result comes live from the connector's MCP service.</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Site">
+        <a href="index.html">All connectors</a>
+        <a href="cra-charity-tax.html" aria-current="page">CRA Charity &amp; Tax</a>
+        <a href="restaurant-inspections.html">Restaurant Inspections</a>
+        <a href="#demo">Live demo</a>
+        <a href="#m365">Microsoft 365</a>
+        <a href="#excel">Excel &amp; PowerPoint</a>
+        <a href="#package">Copilot package</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="demo" aria-labelledby="demo-title">
+      <p class="kicker">Working demo</p>
+      <h2 id="demo-title">Try CRA Charity &amp; Tax</h2>
+      <p><span class="status" id="status" data-state="idle">Not connected yet</span> <span class="small">MCP endpoint: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></span></p>
+
+      <h3>Search charities</h3>
+      <form class="row" id="search-form">
+        <label for="query">Name or business number</label>
+        <input id="query" name="query" type="search" value="food bank" autocomplete="off">
+        <label for="province" class="inline">Province</label>
+        <select id="province">
+          <option value="">Any</option>
+          <option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option>
+          <option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option>
+          <option>QC</option><option>SK</option><option>YT</option>
+        </select>
+        <label for="limit" class="inline">Rows</label>
+        <select id="limit">
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <p class="msg" id="search-msg" role="status"></p>
+      <div class="toolbar">
+        <button type="button" class="secondary" id="csv-search" disabled>Download for Excel (CSV)</button>
+        <span class="small" id="csv-search-msg">Runs the same search and saves up to 50 rows as a CSV file.</span>
+      </div>
+      <div class="tablewrap" id="results"></div>
+
+      <div class="detail" id="detail" hidden>
+        <h3 id="detail-title">Charity</h3>
+        <div id="detail-body"></div>
+        <div class="toolbar">
+          <button type="button" class="secondary" id="csv-detail" disabled>Download this charity for Excel (CSV)</button>
+        </div>
+      </div>
+
+      <h3>Charity totals</h3>
+      <form class="row" id="totals-form">
+        <label for="groupby">Group by</label>
+        <select id="groupby">
+          <option value="province">Province</option>
+          <option value="category">Category</option>
+          <option value="designation">Designation</option>
+        </select>
+        <button type="submit">Show totals</button>
+        <button type="button" class="secondary" id="csv-totals" disabled>Download for Excel (CSV)</button>
+      </form>
+      <p class="msg" id="totals-msg" role="status"></p>
+      <div class="tablewrap" id="totals"></div>
+
+      <h3>GST/HST statistics</h3>
+      <form class="row" id="gst-form">
+        <label for="gst-breakdown">Breakdown</label>
+        <select id="gst-breakdown">
+          <option value="jurisdiction">Jurisdiction</option>
+          <option value="sector">Sector</option>
+          <option value="legal_entity">Legal entity</option>
+        </select>
+        <button type="submit">Show table</button>
+        <button type="button" class="secondary" id="csv-gst" disabled>Download for Excel (CSV)</button>
+      </form>
+      <p class="msg" id="gst-msg" role="status"></p>
+      <div class="tablewrap" id="gst"></div>
+
+      <details class="tools">
+        <summary>MCP tools on this server (<span id="tools-count">…</span>)</summary>
+        <div id="tools"></div>
+      </details>
+      <details class="tools">
+        <summary>Last MCP request and response</summary>
+        <div class="split">
+          <div><h4>Request</h4><pre id="console-request" tabindex="0">No request yet.</pre></div>
+          <div><h4>Response <span class="small" id="console-meta"></span></h4><pre id="console-response" tabindex="0">No response yet.</pre></div>
+        </div>
+      </details>
+    </section>
+
+<section class="panel" id="m365" aria-labelledby="m365-title">
+      <p class="kicker">Microsoft 365</p>
+      <h2 id="m365-title">How this fits with Microsoft 365</h2>
+      <p>Microsoft 365 is where customers use these connectors. Once the Copilot app package is uploaded, a person can ask Microsoft 365 Copilot a question in plain language, such as "Which food banks in Ontario have the highest revenue?" or "Did this Toronto restaurant pass its last inspection?". Copilot calls the live MCP endpoint on Azure with the same kind of request the demos on this site send, and answers from the returned public data. The hosted <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> and this site are where people find the packages and try the connectors first.</p>
+      <p>Both services are read-only and use no sign-in of their own (authentication type None). They do not add an Excel add-in, a separate sign-in service, or a token store. Whether a particular Microsoft 365 app shows the uploaded agent depends on that app and the tenant's Copilot settings; this has not been tested here for each app.</p>
+      <div class="arch" role="img" aria-label="Architecture: a person asks Microsoft 365 Copilot, Copilot calls the MCP endpoint on Azure, and the connector is added through the hosted gallery and app package.">
+        <div class="arch-col c1">
+          <h4>1 · Person using Microsoft 365</h4>
+          <div class="arch-box"><strong>Asks a question in Microsoft 365 Copilot</strong><span>Signs in with their work or school account.</span></div>
+          <div class="arch-box"><strong>Where the question is asked</strong><span>Microsoft 365 Copilot, or Copilot in Teams, Outlook, Word or Excel where Copilot is available to that user.</span></div>
+          <div class="arch-box"><strong>Excel and PowerPoint files</strong><span>Results downloaded as CSV open in Excel; tables and charts can be copied into PowerPoint.</span></div>
+        </div>
+        <div class="arch-col c2">
+          <h4>2 · Microsoft 365 platform</h4>
+          <div class="arch-box"><strong>Microsoft 365 Copilot</strong><span>Chooses a connector tool, sends the request, and writes an answer from the returned data.</span></div>
+          <div class="arch-box"><strong>Copilot app package</strong><span>Uploaded as a custom app in Teams (Apps, Manage your apps, Upload an app) where the tenant allows it. It tells Copilot the MCP endpoint and tools.</span></div>
+          <div class="arch-box muted-box"><strong>Microsoft partner connectors gallery</strong><span>Not listed. These connectors have not been submitted, because Partner Center is not enrolled in the Microsoft 365 and Copilot program.</span></div>
+        </div>
+        <div class="arch-col c3">
+          <h4>3 · Service on Azure, hosted by Krishna</h4>
+          <div class="arch-box"><strong>CRA Charity &amp; Tax MCP endpoint</strong><span>Azure App Service</span><code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code></div>
+          <div class="arch-box"><strong>No sign-in to the service</strong><span>Read-only tools. The app package declares authentication type None, so there is no token store or sign-in step.</span></div>
+          <div class="arch-box"><strong>CRA open data</strong><span>2025 List of charities and GST/HST statistics 2020 to 2024, loaded by the service. Open Government Licence – Canada.</span></div>
+          <div class="arch-box"><strong>Browser demos on this site</strong><span>Call the same MCP endpoints directly with POST, without Copilot.</span></div>
+        </div>
+      </div>
+      <p class="arch-flow"><strong>Flow:</strong> the person asks (1) → Microsoft 365 Copilot picks a tool (2) → POST JSON-RPC <code>tools/call</code> to the MCP endpoint (3) → data comes back → Copilot writes the answer (2) → the person sees it (1).</p>
+    </section>
+
+        <section class="panel" id="excel" aria-labelledby="excel-title">
+      <p class="kicker">Excel and PowerPoint</p>
+      <h2 id="excel-title">Using CRA Charity &amp; Tax with Excel and PowerPoint</h2>
+      <p>The MCP endpoint is made for AI assistants such as Microsoft 365 Copilot. It only answers HTTP POST requests that carry a JSON-RPC body, so Excel cannot open the MCP URL like a normal web page or file. These options work instead.</p>
+
+      <div class="option">
+        <h4>Option 1: Download results as CSV (simplest)</h4>
+        <ol class="steps">
+          <li>Run a search, open a charity, or show totals or a GST/HST table above.</li>
+          <li>Select <strong>Download for Excel (CSV)</strong> under that result. The file is built in your browser from the live MCP response and saved as UTF-8 CSV, which Excel opens with accents intact.</li>
+          <li>Open the downloaded file in Excel. Each result becomes a row with a header row.</li>
+        </ol>
+        <p class="small">The charity search returns at most 50 rows per request, so the CSV holds up to 50 charities.</p>
+      </div>
+
+      <div class="option">
+        <h4>Option 2: Load live data with Power Query (refreshable)</h4>
+        <p>This service also has a read-only JSON web API that answers ordinary GET requests, which Excel Power Query can read:</p>
+        <ul>
+          <li>Search charities: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/charities?q=food%20bank&amp;limit=50</code> (other filters: <code>province</code>, <code>city</code>, <code>category</code>, <code>designation</code>, <code>minRevenue</code>, <code>maxRevenue</code>, <code>sort</code>, <code>offset</code>)</li>
+          <li>One charity: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/charities/130643737RR0001</code></li>
+          <li>Totals: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/totals?groupBy=province</code> (<code>category</code> or <code>designation</code> also work)</li>
+          <li>GST/HST statistics: <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/v1/gst-hst?breakdown=jurisdiction</code> (<code>sector</code> or <code>legal_entity</code> also work)</li>
+        </ul>
+        <ol class="steps">
+          <li>In Excel, open the <strong>Data</strong> tab and choose <strong>Get Data</strong>, then <strong>From Other Sources</strong>, then <strong>From Web</strong>.</li>
+          <li>Paste one of the URLs above and select OK. If Excel asks how to connect, choose <strong>Anonymous</strong>; the service needs no sign-in.</li>
+          <li>In Power Query, the charity search arrives as a record. Select the <strong>results</strong> list, choose <strong>To Table</strong>, then expand the columns you want. For totals use <strong>groups</strong>, and for GST/HST use <strong>rows</strong>.</li>
+          <li>Choose <strong>Close &amp; Load</strong>. Use <strong>Refresh</strong> later to pull the data again.</li>
+        </ol>
+      </div>
+
+      <div class="option">
+        <h4>Option 3: Open the original CRA open data files</h4>
+        <p>For the full source files, download the CSV files published by the Canada Revenue Agency and open them in Excel, or load them with Power Query. For example, the charity identification file: <a href="https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8/resource/1c9fc27b-1d1c-4c48-81ef-f2a5b341694b/download/ident_2025_updated.csv">ident_2025_updated.csv</a>. All files are listed on the <a href="https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8">2025 List of charities</a> and <a href="https://open.canada.ca/data/en/dataset/b2326637-b68f-4371-93da-aa8fc8000a5a">GST/HST statistics</a> dataset pages.</p>
+      </div>
+
+      <div class="option">
+        <h4>Advanced: call the MCP endpoint from Power Query with POST</h4>
+        <p>Power Query's <code>Web.Contents</code> sends a POST request when its <code>Content</code> option is set, which is what the MCP endpoint needs. In Excel, choose Data, Get Data, From Other Sources, Blank Query, then open Advanced Editor and paste:</p>
+        <pre class="m">let
+    Body = "{""jsonrpc"":""2.0"",""id"":1,""method"":""tools/call"",""params"":{""name"":""search_charities"",""arguments"":{""query"":""food bank"",""limit"":50}}}",
+    Response = Web.Contents(
+        "https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp",
+        [Headers = [#"Content-Type" = "application/json"], Content = Text.ToBinary(Body)]
+    ),
+    Json = Json.Document(Response),
+    Rows = Json[result][structuredContent][results],
+    Table = Table.FromRecords(Rows)
+in
+    Table</pre>
+        <p class="small">Option 2 is simpler for this product because the same data is available with GET.</p>
+      </div>
+
+<div class="option">
+        <h4>Using the results in PowerPoint</h4>
+        <ol class="steps">
+          <li>Download the results as CSV with <strong>Download for Excel (CSV)</strong> above, and open the file in Excel.</li>
+          <li>In Excel, format the table, or select the rows and insert a chart (Insert, then Charts).</li>
+          <li>Select the table or chart and copy it (Ctrl+C).</li>
+          <li>In PowerPoint, open the slide and paste (Ctrl+V). Use the paste options to keep Excel formatting, or paste as a picture.</li>
+          <li>You can also take a screenshot of a result on this page and insert it in PowerPoint (Insert, Pictures).</li>
+        </ol>
+        <p class="small">There is no PowerPoint add-in for these connectors. Using them through Copilot inside PowerPoint has not been verified, so it is not described here.</p>
+      </div>
+
+      <p><strong>Copilot:</strong> the Copilot app package is for Microsoft 365 Copilot. Excel use through Copilot has not been verified, so this page does not describe it.</p>
+    </section>
+
+    <section class="panel" id="copilot-package" aria-labelledby="pkg-title">
+      <p class="kicker">Microsoft 365 Copilot</p>
+      <h2 id="pkg-title">Copilot app package</h2>
+      <div class="option" id="package">
+        <h4>Installing the CRA Charity &amp; Tax Copilot app package</h4>
+        <ol class="steps">
+          <li>Download the package: <a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/cra-charity-tax-copilot-app.zip">cra-charity-tax-copilot-app.zip</a>.</li>
+          <li>In Microsoft Teams, open <strong>Apps</strong>, then <strong>Manage your apps</strong>, then <strong>Upload an app</strong>, and upload the zip file. Custom app upload must be allowed in your Microsoft 365 tenant.</li>
+          <li>Open Microsoft 365 Copilot and choose CRA Charity &amp; Tax from the agents list, then ask a question.</li>
+        </ol>
+        <p>The zip contains six files at its root: <code>color.png</code>, <code>declarativeAgent.json</code>, <code>manifest.json</code>, <code>mcpPlugin.json</code>, <code>mcp-tools.json</code> and <code>outline.png</code>. <code>mcpPlugin.json</code> points at <code>https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp</code> with authentication type None. To change the configuration, edit those JSON files and zip the six files so they sit at the root of the zip, not inside a folder. Source: <a href="https://github.com/KrishnaDistributedcomputing/cra-tax-copilot">github.com/KrishnaDistributedcomputing/cra-tax-copilot</a>.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="about" aria-labelledby="about-title">
+      <p class="kicker">About</p>
+      <h2 id="about-title">About CRA Charity &amp; Tax</h2>
+      <p>CRA Charity &amp; Tax is a hosted, read-only connector over public Canada Revenue Agency open data:</p>
+      <ul>
+        <li>The <a href="https://open.canada.ca/data/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8">CRA 2025 List of charities</a>: names, business numbers, locations, designation, category, and financial lines from each charity's T3010 return.</li>
+        <li>The <a href="https://open.canada.ca/data/en/dataset/b2326637-b68f-4371-93da-aa8fc8000a5a">CRA GST/HST statistics</a> for 2020 to 2024, by jurisdiction, sector or legal entity.</li>
+      </ul>
+      <p>The data is licensed under the Open Government Licence – Canada. The service runs on Azure and answers questions through MCP (Model Context Protocol), the standard way AI assistants call outside tools. This page calls it from your browser: it sends <code>initialize</code>, then <code>tools/list</code>, then <code>tools/call</code> for each button, all as HTTP POST requests with JSON-RPC bodies. Opening the MCP URL in a browser sends a GET request, and the server answers with HTTP 405 and "Use POST with a JSON-RPC body". That is expected and does not mean the service is down.</p>
+      <p>The Copilot app package tells Microsoft 365 Copilot where this MCP endpoint is and which tools it may run. The connector is hosted by Krishna. It has not been submitted to Microsoft's partner connectors gallery, because the Partner Center account is not enrolled in the Microsoft 365 and Copilot program.</p>
+      <h3>Links</h3>
+      <ul>
+        <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/">Hosted demo</a></li>
+        <li><a href="https://cra-tax-mcp-kvenk.azurewebsites.net/privacy.html">Privacy</a> · <a href="https://cra-tax-mcp-kvenk.azurewebsites.net/terms.html">Terms</a></li>
+        <li><a href="https://github.com/KrishnaDistributedcomputing/cra-tax-copilot">Source on GitHub</a></li>
+        <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/downloads/cra-charity-tax-copilot-app.zip">Copilot app package (.zip)</a></li>
+        <li><a href="https://copilot-connection-gallery-kvenk.azurewebsites.net/">Copilot Connection Gallery</a> · <a href="index.html">All connectors demo</a> · <a href="restaurant-inspections.html">Restaurant Inspections</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Created by Krishna</p>
+    <p class="small">Contains information licensed under the Open Government Licence – Canada. Not affiliated with the Canada Revenue Agency.</p>
+  </footer>
+
+  <script src="product.js"></script>
+</body>
+</html>

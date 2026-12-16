@@ -7,6 +7,14 @@ This is a static site (plain HTML, CSS and JavaScript) that runs a working brows
 - **CRA Charity & Tax**: CRA 2025 List of charities (about 79,000 registered charities with T3010 financials) and CRA GST/HST statistics 2020 to 2024. MCP endpoint: https://cra-tax-mcp-kvenk.azurewebsites.net/api/mcp
 - **Restaurant Inspections**: Toronto Public Health DineSafe inspection records. MCP endpoint: https://restaurant-inspections-mcp-kvenk.azurewebsites.net/mcp
 
+## Pages
+
+- `index.html`: combined demo, purpose note, Microsoft 365 architecture, Excel and PowerPoint summary, and explanation
+- `cra-charity-tax.html`: CRA Charity & Tax page (deep navy #062f65 with gold #c39f65, `logo-cra.svg`)
+- `restaurant-inspections.html`: Restaurant Inspections page (teal #01675a / #008286, `logo-restaurant.svg`)
+
+Each product page has a live demo of that product, "Download for Excel (CSV)" buttons that save the current results as UTF-8 CSV (with BOM), Excel and PowerPoint steps, a Microsoft 365 overview, and Copilot app package steps.
+
 ## What the demo does
 
 From the browser, the page calls the live MCP services with HTTP POST JSON-RPC (MCP over Streamable HTTP):

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Restaurant Inspections logo">
+  <rect width="64" height="64" rx="14" fill="#008286"/>
+  <circle cx="30" cy="33" r="20" fill="#ffffff"/>
+  <circle cx="30" cy="33" r="14.5" fill="none" stroke="#01675a" stroke-width="1.6"/>
+  <g fill="#01675a">
+    <rect x="17.5" y="22" width="2.2" height="8" rx="1"/>
+    <rect x="20.6" y="22" width="2.2" height="8" rx="1"/>
+    <rect x="23.7" y="22" width="2.2" height="8" rx="1"/>
+    <path d="M17.5 29h8.4v2.2c0 1.8-1.4 3-3 3.2V45h-2.4V34.4c-1.6-.2-3-1.4-3-3.2z"/>
+    <path d="M40.5 22c-2.4 1.2-3.6 4.3-3.6 8 0 2.6 1 4.2 2.4 4.6V45H42V22z"/>
+  </g>
+  <circle cx="47" cy="47" r="11" fill="#01675a" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M42 47.3l3.4 3.4 6.4-6.8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
